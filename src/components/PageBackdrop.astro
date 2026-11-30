@@ -9,9 +9,12 @@
 // where no text sits. Every text color is measured at 4.5:1 or better over
 // the darkest washed spot of every photo.
 //
+// The photos themselves are still (no drifting); the only motion is the
+// crossfade between them.
+//
 // Safeguards: decorative only (hidden from screen readers), solid wash for
 // "increase contrast" users, hidden in Windows high contrast mode, and an
-// instant switch with no drifting for reduced-motion users.
+// instant switch for reduced-motion users.
 import { url } from '../lib/content';
 
 interface Props {
@@ -91,9 +94,9 @@ const first = initial || base;
     object-fit: cover;
     filter: blur(5px);
     opacity: 0;
+    /* slightly enlarged so the blur doesn't soften the photo's edges */
     transform: scale(1.08);
     transition: opacity 1.6s ease;
-    animation: drift 45s ease-in-out infinite alternate;
   }
   .page-backdrop__layer.is-active {
     opacity: 1;
@@ -118,12 +121,6 @@ const first = initial || base;
       rgb(0 0 0 / 0.9) calc(50% + 37rem),
       rgb(0 0 0 / 0.7) 100%
     );
-  }
-
-  @keyframes drift {
-    to {
-      transform: scale(1.16) translate(-1.5%, 1%);
-    }
   }
 
   @media (prefers-contrast: more) {

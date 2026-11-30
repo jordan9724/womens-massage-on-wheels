@@ -65,7 +65,8 @@ src/
   darker photo.
 - **Type:** Fraunces (a variable font, using the `SOFT` and `WONK` axes for
   the italic accents) with Figtree for body text. Self-hosted via Fontsource.
-- **Motion:** morphing blobs, slow photo drift, a turning text ring, per-page line
+- **Motion:** morphing blobs, slow photo drift inside the hero arch and booking
+  band (page backgrounds are still and only crossfade), a turning text ring, per-page line
   art beside titles (`IntroMotif.astro`: sways/glows, never spins), line drawings that
   sketch in on scroll (`.draw` + `pathLength="1"`), a word marquee, and
   cross-page view transitions. Everything respects `prefers-reduced-motion`,
