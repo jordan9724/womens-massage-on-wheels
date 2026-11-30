@@ -9,7 +9,7 @@ title: "Services & Pricing"
 # Soft photo that stays behind the whole page as you scroll ("" for none)
 pageBackground: "/images/desert-bloom.webp"
 heading: "Services & *pricing*"
-intro: "Therapeutic or purely relaxing — every session can be modified and customized. Not sure what you need? Ask, and we'll create a custom plan together."
+intro: "Therapeutic or purely relaxing, every session can be modified and customized. Not sure what you need? Ask, and we'll create a custom plan together."
 headerImage: "/images/blurry-wildflowers.webp"   # soft background behind the page title
 
 categories:

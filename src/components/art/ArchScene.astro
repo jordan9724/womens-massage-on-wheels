@@ -5,9 +5,10 @@ interface Props {
   src?: string;
   alt?: string;
   logo?: string;
+  logoAlt?: string;
   class?: string;
 }
-const { src, alt = '', logo, class: className } = Astro.props;
+const { src, alt = '', logo, logoAlt = '', class: className } = Astro.props;
 ---
 
 <figure class:list={['arch', className]}>
@@ -17,7 +18,7 @@ const { src, alt = '', logo, class: className } = Astro.props;
     ) : logo ? (
       <div class="arch__logo">
         <img class="arch__logo-bg" src={logo} alt="" loading="lazy" decoding="async" />
-        <img class="arch__logo-img" src={logo} alt={alt} loading="lazy" decoding="async" />
+        <img class="arch__logo-img" src={logo} alt={logoAlt} loading="lazy" decoding="async" />
       </div>
     ) : (
       <svg class="arch__scene" viewBox="0 0 300 400" aria-hidden="true" focusable="false">

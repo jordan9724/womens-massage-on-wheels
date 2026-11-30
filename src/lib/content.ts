@@ -36,11 +36,11 @@ export function accent(text: string) {
   return escapeHtml(text).replace(/\*(.+?)\*/g, '<em class="accent">$1</em>');
 }
 
-/** Same text with the stars removed — for page titles and alt text. */
+/** Same text with the stars removed, for page titles and alt text. */
 export const plain = (text: string) => text.replace(/\*/g, '');
 
 /** Spread onto Square booking links: `<a href={…} {...newTab}>` so booking opens in a new tab. */
 export const newTab = { target: '_blank', rel: 'noopener' } as const;
 
-export const telHref =(phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
+export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
 export const smsHref = (phone: string) => `sms:${phone.replace(/[^\d+]/g, '')}`;

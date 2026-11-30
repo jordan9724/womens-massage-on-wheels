@@ -12,7 +12,7 @@ pageBackground: "/images/hero-roses.webp"
 hero:
   eyebrow: "Mobile massage therapy"
   heading: "Massage therapy for women of *all stages* in life"
-  text: "Customizable treatment, therapeutic and relaxation — brought to you, wherever you feel most at ease."
+  text: "Customizable treatment, therapeutic and relaxation, brought to you wherever you feel most at ease."
   image: "/images/hero-roses.webp"          # shown in the arch window
 
 # Words that slowly drift across the page under the opening section
@@ -36,18 +36,18 @@ places:
       icon: leaf
     - title: "At events"
       subtitle: "Enhance the gathering"
-      text: "Showers, parties, retreats and celebrations — relaxation as part of the occasion."
+      text: "Showers, parties, retreats and celebrations, with relaxation as part of the occasion."
       icon: gather
 
 services:
   heading: "Care shaped *around you*"
-  text: "Every session is customizable. Here are a few favorites — see the full menu for everything I offer."
+  text: "Every session is customizable. Here are a few favorites. See the full menu for everything I offer."
   background: "/images/sage-dried-flowers.webp"
 
 about:
   heading: "Meet *Ciara*"
   quote: "Often women have been the caretakers and carry a lot of the weight, so it is my pleasure to help her find some relief."
-  text: "I created Women's Massage on Wheels as a tribute to hardworking women in every chapter of life — a safe place to feel tended to, just as you deserve."
+  text: "I created Women's Massage on Wheels as a tribute to hardworking women in every chapter of life: a safe place to feel tended to, just as you deserve."
 
 cta:
   heading: "Ready to be *tended to*?"

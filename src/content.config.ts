@@ -17,6 +17,7 @@ const settings = defineCollection({
     therapistName: z.string(),
     logo: image,
     logoPortrait: image,
+    logoAlt: optionalText,
     credentials: optionalText,
     license: optionalText,
     description: z.string(),

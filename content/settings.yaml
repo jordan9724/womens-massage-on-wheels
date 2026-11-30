@@ -12,15 +12,18 @@
 businessName: "Women's Massage on Wheels"
 therapistName: "Ciara Roth"
 
-# Logo pictures (in the public/images folder)
-logo: "/images/logo.jpg"                   # full square logo — footer, About page, link previews
-logoPortrait: "/images/logo-portrait.webp" # round portrait — header & home page
+# Logo pictures (in the public/images folder). The original full-size logo
+# is kept in design/logo-original.png for making new versions.
+logo: "/images/logo.jpg"                   # full square logo: footer, About page, link previews
+logoPortrait: "/images/logo-portrait.webp" # round crop of the car: header & home page
+# Describes the logo for people using screen readers
+logoAlt: "Women's Massage on Wheels logo: a woman waving from a green car on a red dirt road through golden grass"
 
 credentials: "LMT"                 # shown after the name, e.g. "Ciara Roth, LMT"
 license: "CSL-0000619"             # massage license number (shown in the footer)
 
 # One short line that describes the practice (used by Google & link previews)
-description: "Mobile massage therapy for women of all stages in life — in your home, office, outdoors, and at events."
+description: "Mobile massage therapy for women of all stages in life, in your home, office, outdoors, and at events."
 
 phone: "(913) 265-4353"
 email: "womensmassageonwheels@gmail.com"
@@ -31,7 +34,7 @@ bookingUrl: "https://square.site/book/LH99AP9P34NP7/womens-massage-on-wheels"
 facebookUrl: "https://www.facebook.com/share/1AHVgWC5DZ/"
 instagramUrl: ""                   # optional
 
-# Optional — shown on the contact page when filled in
+# Optional: shown on the contact page when filled in
 serviceArea: ""                    # e.g. "Kansas City metro & surrounding areas"
 hours: ""                          # e.g. "Mon – Sat, 9am – 7pm, by appointment"
 

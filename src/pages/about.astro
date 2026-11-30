@@ -5,8 +5,6 @@ import PageIntro from '../components/PageIntro.astro';
 import ArchScene from '../components/art/ArchScene.astro';
 import GazeboScene from '../components/art/GazeboScene.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Wave from '../components/Wave.astro';
-import SoftBackdrop from '../components/SoftBackdrop.astro';
 import { accent, getPage, getSettings, url } from '../lib/content';
 
 const settings = await getSettings();
@@ -17,7 +15,12 @@ const { data: home } = await getPage('homePage');
 const visionParagraphs = page.vision.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 ---
 
-<BaseLayout title={page.title} background={page.pageBackground}>
+<BaseLayout
+  title={page.title}
+  background={page.pageBackground}
+  backdrops={[page.headerImage, page.vision.background]}
+  initialBackdrop={page.headerImage}
+>
   <PageIntro eyebrow="About" heading={page.heading} image={page.headerImage} motif="saguaro" />
 
   <section class="container story">
@@ -26,6 +29,7 @@ const visionParagraphs = page.vision.text.split(/\n\s*\n/).map((p) => p.trim()).
         src={page.photo ? url(page.photo) : undefined}
         alt={page.photoAlt}
         logo={settings.logo ? url(settings.logo) : undefined}
+        logoAlt={settings.logoAlt}
       />
       <dl class="story__facts">
         <div>
@@ -51,9 +55,11 @@ const visionParagraphs = page.vision.text.split(/\n\s*\n/).map((p) => p.trim()).
     </div>
   </section>
 
-  <section class="section section--sand vision backdrop-host" aria-labelledby="vision-heading">
-    <SoftBackdrop src={page.vision.background} tone="sandstone" />
-    <Wave color="var(--color-sandstone)" variant={3} />
+  <section
+    class="section section--sand vision"
+    aria-labelledby="vision-heading"
+    data-backdrop={page.vision.background || undefined}
+  >
     <div class="container vision__grid">
       <div data-reveal>
         <p class="eyebrow">Looking ahead</p>
@@ -118,9 +124,6 @@ const visionParagraphs = page.vision.text.split(/\n\s*\n/).map((p) => p.trim()).
     font-size: 1.2rem;
   }
 
-  .vision {
-    margin-top: 2rem;
-  }
   .vision__grid {
     display: grid;
     gap: 3rem 5rem;

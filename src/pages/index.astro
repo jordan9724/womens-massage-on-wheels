@@ -5,9 +5,7 @@ import ArchScene from '../components/art/ArchScene.astro';
 import Marquee from '../components/Marquee.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
-import SoftBackdrop from '../components/SoftBackdrop.astro';
 import { accent, getPage, getServices, getSettings, newTab, url } from '../lib/content';
 
 const settings = await getSettings();
@@ -17,7 +15,11 @@ const featured = services.filter((s) => s.data.featured);
 const about = await getPage('aboutPage');
 ---
 
-<BaseLayout title={page.title} background={page.pageBackground}>
+<BaseLayout
+  title={page.title}
+  background={page.pageBackground}
+  backdrops={[page.places.background, page.services.background]}
+>
   <!-- Opening -->
   <section>
     <div class="hero container">
@@ -34,7 +36,7 @@ const about = await getPage('aboutPage');
           </a>
         </div>
         <p class="hero__sign">
-          — {settings.therapistName}{settings.credentials && `, ${settings.credentials}`}
+          {settings.therapistName}{settings.credentials && `, ${settings.credentials}`}
         </p>
       </div>
       <HeroArt
@@ -48,8 +50,7 @@ const about = await getPage('aboutPage');
   <Marquee words={page.marquee} />
 
   <!-- Where -->
-  <section class="section places backdrop-host" aria-labelledby="places-heading">
-    <SoftBackdrop src={page.places.background} />
+  <section class="section places" aria-labelledby="places-heading" data-backdrop={page.places.background || undefined}>
     <div class="container">
       <div class="section-head" data-reveal>
         <h2 id="places-heading" set:html={accent(page.places.heading)} />
@@ -77,9 +78,11 @@ const about = await getPage('aboutPage');
   <!-- Featured services -->
   {
     featured.length > 0 && (
-      <section class="section section--sand backdrop-host" aria-labelledby="services-heading">
-        <SoftBackdrop src={page.services.background} tone="sandstone" />
-        <Wave color="var(--color-sandstone)" variant={3} />
+      <section
+        class="section section--sand"
+        aria-labelledby="services-heading"
+        data-backdrop={page.services.background || undefined}
+      >
         <div class="container">
           <div class="section-head section-head--split" data-reveal>
             <h2 id="services-heading" set:html={accent(page.services.heading)} />
@@ -96,7 +99,6 @@ const about = await getPage('aboutPage');
             ))}
           </div>
         </div>
-        <Wave color="var(--color-paper)" flip variant={2} />
       </section>
     )
   }
@@ -109,6 +111,7 @@ const about = await getPage('aboutPage');
           src={about.data.photo ? url(about.data.photo) : undefined}
           alt={about.data.photoAlt}
           logo={settings.logo ? url(settings.logo) : undefined}
+          logoAlt={settings.logoAlt}
         />
       </div>
       <div class="meet__text" data-reveal style="--delay:150">
@@ -166,11 +169,20 @@ const about = await getPage('aboutPage');
     animation-delay: 0.48s;
   }
   .hero__sign {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     margin-top: 2rem;
     font-family: var(--font-display);
     font-style: italic;
     font-size: 1.25rem;
     color: var(--color-dirt);
+  }
+  .hero__sign::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
   }
   @keyframes rise-in {
     from {
@@ -261,15 +273,6 @@ const about = await getPage('aboutPage');
     display: grid;
     gap: 1.75rem;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  }
-  .section--sand {
-    margin-block: 3rem;
-  }
-  /* Second wave: paper-colored, carving the bottom edge of the sand section */
-  .section--sand > :global(.wave--flip:last-child) {
-    top: auto;
-    bottom: -1px;
-    transform: scaleX(-1);
   }
 
   /* Meet Ciara */

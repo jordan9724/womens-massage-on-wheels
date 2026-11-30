@@ -32,7 +32,12 @@ const ways = ([
 ] satisfies Way[]).filter((way) => way.href); // links left empty in settings.yaml are skipped
 ---
 
-<BaseLayout title={page.title} background={page.pageBackground}>
+<BaseLayout
+  title={page.title}
+  background={page.pageBackground}
+  backdrops={[page.headerImage]}
+  initialBackdrop={page.headerImage}
+>
   <PageIntro eyebrow="Contact" heading={page.heading} intro={page.intro} image={page.headerImage} motif="sun" />
 
   <section class="container" aria-label="Ways to reach me">

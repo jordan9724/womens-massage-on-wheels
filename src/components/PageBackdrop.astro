@@ -1,0 +1,139 @@
+---
+// The soft photo behind the whole page. It stays put while the page scrolls
+// over it, and slowly crossfades to a different photo when a section that
+// asks for one (`data-backdrop="/images/…"`) reaches the middle of the screen.
+// Only one photo shows at a time, so photos never overlap each other.
+//
+// On top sits a "desert sky at dusk" wash (lavender → blush → peach, top to
+// bottom): 90% strong across the text column and 70% in the outer margins,
+// where no text sits. Every text color is measured at 4.5:1 or better over
+// the darkest washed spot of every photo.
+//
+// Safeguards: decorative only (hidden from screen readers), solid wash for
+// "increase contrast" users, hidden in Windows high contrast mode, and an
+// instant switch with no drifting for reduced-motion users.
+import { url } from '../lib/content';
+
+interface Props {
+  /** Photo shown when no section has its own. */
+  base?: string;
+  /** Every other photo sections on this page may switch to. */
+  layers?: string[];
+  /** Photo to show first (usually the page title's photo). */
+  initial?: string;
+}
+const { base, layers = [], initial } = Astro.props;
+const all = [...new Set([base, ...layers].filter((s): s is string => Boolean(s)))];
+const first = initial || base;
+---
+
+{
+  all.length > 0 && (
+    <div class="page-backdrop" aria-hidden="true" data-base={base ?? ''}>
+      {all.map((src) => (
+        <img
+          class:list={['page-backdrop__layer', { 'is-active': src === first }]}
+          data-src={src}
+          src={url(src)}
+          alt=""
+          loading={src === first ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      ))}
+      <div class="page-backdrop__wash" />
+    </div>
+  )
+}
+
+<script>
+  const root = document.querySelector<HTMLElement>('.page-backdrop');
+  if (root) {
+    const layers = new Map(
+      [...root.querySelectorAll<HTMLImageElement>('.page-backdrop__layer')].map((el) => [el.dataset.src!, el]),
+    );
+    const base = root.dataset.base ?? '';
+    const show = (src: string) => {
+      const target = layers.has(src) ? src : base;
+      layers.forEach((el, key) => el.classList.toggle('is-active', key === target));
+    };
+
+    // Sections currently crossing the middle of the screen, most recent last
+    const inView: Element[] = [];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const i = inView.indexOf(entry.target);
+          if (entry.isIntersecting && i === -1) inView.push(entry.target);
+          if (!entry.isIntersecting && i !== -1) inView.splice(i, 1);
+        }
+        const current = inView.at(-1) as HTMLElement | undefined;
+        show(current?.dataset.backdrop ?? base);
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    document.querySelectorAll('[data-backdrop]').forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  .page-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .page-backdrop__layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(5px);
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 1.6s ease;
+    animation: drift 45s ease-in-out infinite alternate;
+  }
+  .page-backdrop__layer.is-active {
+    opacity: 1;
+  }
+
+  /* Dusk-sky wash. The mask sets how strong it is: 90% across the text
+     column (74rem around the center), 70% in the outer margins. On narrow
+     screens the stops fall off-screen, so it's 90% everywhere. */
+  .page-backdrop__wash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      var(--color-sky-top),
+      var(--color-sky-middle) 50%,
+      var(--color-sky-bottom)
+    );
+    mask-image: linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.7) 0%,
+      rgb(0 0 0 / 0.9) calc(50% - 37rem),
+      rgb(0 0 0 / 0.9) calc(50% + 37rem),
+      rgb(0 0 0 / 0.7) 100%
+    );
+  }
+
+  @keyframes drift {
+    to {
+      transform: scale(1.16) translate(-1.5%, 1%);
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .page-backdrop__wash {
+      mask-image: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .page-backdrop {
+      display: none;
+    }
+  }
+</style>

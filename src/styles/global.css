@@ -27,7 +27,7 @@ body {
   overflow-x: clip;
 }
 
-/* Paper grain over the whole page — decorative only */
+/* Paper grain over the whole page (decorative only) */
 body::after {
   content: '';
   position: fixed;
@@ -154,20 +154,35 @@ a:hover {
   position: relative;
 }
 
+/* Tinted bands (e.g. "Care shaped around you"). A translucent apricot-rose
+   layer over the background photo, with a stepped adobe roofline on top and a
+   soft wave below. The edges are cut from the same layer as the band, so
+   there are never seams or hard lines where they meet. */
 .section--sand {
-  background: var(--color-sandstone);
-  /* regular sienna is under 4.5:1 on sandstone, so use the deeper shade */
-  --color-sienna: var(--color-sienna-deep);
-}
-
-/* Sections with a soft photo behind them (see SoftBackdrop.astro). The
-   secondary text colors shift a shade darker so they keep at least 4.5:1
-   contrast even over the darkest parts of a washed photo. */
-.backdrop-host {
+  --edge: clamp(2.5rem, 5vw, 5rem);
   position: relative;
   isolation: isolate;
+  margin-block: var(--edge);
+  /* regular sienna is under 4.5:1 here, so use the measured darker shade */
+  --color-sienna: #763819;
 }
-.backdrop-host,
+.section--sand::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--edge) * -1) 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--color-sandstone) 60%, transparent);
+  --band-mask:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'><path d='M0 56h180q10 0 10-10V34q0-10 10-10h130q10 0 10 10v10q0 10 10 10h170q10 0 10-10V16q0-10 10-10h160q10 0 10 10v14q0 10 10 10h180q10 0 10-10v-6q0-10 10-10h140q10 0 10 10v22q0 10 10 10h160q10 0 10-10V32q0-10 10-10h180V80H0Z'/></svg>") top / 100% var(--edge) no-repeat,
+    linear-gradient(#000, #000) center / 100% calc(100% - 2 * var(--edge) + 2px) no-repeat,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'><path transform='matrix(-1 0 0 -1 1440 80)' d='M0 34c140 30 260 40 400 22S640 2 800 10s270 50 420 46 170-24 220-30V80H0Z'/></svg>") bottom / 100% var(--edge) no-repeat;
+  -webkit-mask: var(--band-mask);
+  mask: var(--band-mask);
+}
+
+/* Every page has a background photo (see PageBackdrop.astro), so secondary
+   text colors are a shade darker than the theme's to keep at least 4.5:1
+   contrast over the darkest washed spot of any photo. */
 .has-page-backdrop {
   --color-dirt: #57402f;
   --color-sage-deep: #46523a;

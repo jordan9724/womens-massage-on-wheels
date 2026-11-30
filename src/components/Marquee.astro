@@ -1,5 +1,5 @@
 ---
-// A slow ribbon of words drifting across the page. Decorative — the words
+// A slow ribbon of words drifting across the page. Decorative: the words
 // are hidden from screen readers, and it stands still for reduced motion.
 interface Props {
   words: string[];
@@ -7,7 +7,7 @@ interface Props {
 const { words } = Astro.props;
 
 // The track holds two identical halves and slides left by exactly one half,
-// so the loop is seamless — but only if each half is wider than the screen.
+// so the loop is seamless, but only if each half is wider than the screen.
 // Repeat the words until a half has at least 24 of them (~5000px), and set
 // the duration per word so the drift speed stays the same whatever the count.
 const repeats = words.length ? Math.ceil(24 / words.length) : 0;

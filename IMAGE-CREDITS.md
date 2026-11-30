@@ -6,7 +6,7 @@ maintaining the site knows where each came from.
 
 | File (in `public/images/`) | What it is | Source | License |
 | --- | --- | --- | --- |
-| `logo.jpg`, `logo-portrait.webp` | Women's Massage on Wheels logo (round portrait cut from the full logo) | Ciara's own branding, from her Square booking page | Owned by the business |
+| `logo.jpg`, `logo-portrait.webp` | Women's Massage on Wheels logo (round crop of the car for the header). Original in `design/logo-original.png` | Ciara's own branding | Owned by the business |
 | `hero-roses.webp` | Blurry pink roses | [rawpixel](https://www.rawpixel.com/image/3301865/free-photo-image-andrena-animal-austria) | CC0 |
 | `pale-cosmos.webp` | Pale pink cosmos flowers | [rawpixel](https://www.rawpixel.com/image/5964935/the-cosmos-flower) | CC0 |
 | `pink-cosmos.webp` | Soft-focus pink cosmos | [rawpixel](https://www.rawpixel.com/image/5964934/photo-image-flower-public-domain-plant) | CC0 |

@@ -1,14 +1,14 @@
 # Women's Massage on Wheels
 
-Website for Ciara Roth, LMT — built with [Astro](https://astro.build) and
+Website for Ciara Roth, LMT, built with [Astro](https://astro.build) and
 deployed to GitHub Pages.
 
-> **Just updating prices, text or photos?** See **[EDITING.md](EDITING.md)** —
-> no coding or installs needed.
+> **Just updating prices, text or photos?** See **[EDITING.md](EDITING.md)**.
+> No coding or installs needed.
 
 ## Requirements
 
-- Node.js **22.23.4+** (24 LTS recommended — see `.nvmrc`). With nvm:
+- Node.js **22.23.4+** (24 LTS recommended; see `.nvmrc`). With nvm:
   `nvm install 24 && nvm use 24`
 
 ## Scripts
@@ -45,20 +45,24 @@ src/
 
 ## Design notes
 
-- **Palette:** desert — sandstone, sienna, dusty rose, sage, dirt and twilight
+- **Palette:** desert tones of sandstone, sienna, dusty rose, sage, dirt and twilight
   blue (tokens in `src/styles/theme.css`). Text/background pairs meet WCAG AA.
 - **Imagery:** Ciara's logo (portrait medallion, footer, share image), adobe
   arch frames, soft-focus floral backgrounds and a desert-twilight booking band.
-  All photos are CC0 — see `IMAGE-CREDITS.md`.
-- **Background photos & contrast:** each page can set a fixed full-page photo
-  (`pageBackground`), and sections can layer their own. `SoftBackdrop.astro`
-  blurs the photo under a wash that's 90% across the 74rem text column and 70%
-  in the outer margins (no text there), and `.backdrop-host` darkens the secondary text colors so every
-  text color stays ≥ 4.5:1 over the darkest washed pixel of every current photo
-  (measured). Photos are removed under `prefers-contrast: more` and
-  `forced-colors`. Re-measure if you add a much darker photo.
-- **Type:** Fraunces (variable — uses the `SOFT` and `WONK` axes for the
-  italic accents) with Figtree for body text. Self-hosted via Fontsource.
+  All photos are CC0 (see `IMAGE-CREDITS.md`).
+- **Background photos & contrast:** `PageBackdrop.astro` keeps one fixed,
+  blurred photo behind the page and crossfades to another when a section with
+  `data-backdrop` reaches mid-screen, so photos never overlap. A "dusk sky"
+  wash (lavender, blush, peach) sits on top at 90% across the 74rem text
+  column and 70% in the outer margins (no text there). Tinted bands
+  (`.section--sand`) are one masked layer including their edges, so there are
+  no seams. `.has-page-backdrop` darkens the secondary text colors so every
+  text color stays ≥ 4.5:1 over the darkest washed pixel of every current
+  photo, on the page and inside bands (measured). Photos are removed under
+  `prefers-contrast: more` and `forced-colors`. Re-measure if you add a much
+  darker photo.
+- **Type:** Fraunces (a variable font, using the `SOFT` and `WONK` axes for
+  the italic accents) with Figtree for body text. Self-hosted via Fontsource.
 - **Motion:** morphing blobs, slow photo drift, a turning text ring, per-page line
   art beside titles (`IntroMotif.astro`: sways/glows, never spins), line drawings that
   sketch in on scroll (`.draw` + `pathLength="1"`), a word marquee, and

@@ -4,7 +4,6 @@ import PageIntro from '../components/PageIntro.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import SoftBackdrop from '../components/SoftBackdrop.astro';
 import { getPage, getServices, getSettings, newTab, url } from '../lib/content';
 
 const settings = await getSettings();
@@ -23,7 +22,12 @@ if (others.length)
   groups.push({ id: 'more', title: 'More services', text: '', background: '', services: others });
 ---
 
-<BaseLayout title={page.title} background={page.pageBackground}>
+<BaseLayout
+  title={page.title}
+  background={page.pageBackground}
+  backdrops={[page.headerImage, ...page.categories.map((c) => c.background)]}
+  initialBackdrop={page.headerImage}
+>
   <PageIntro eyebrow="Services" heading={page.heading} intro={page.intro} image={page.headerImage} motif="wildflower">
     <div class="button-row">
       <a class="button" href={settings.bookingUrl} {...newTab}>
@@ -38,10 +42,10 @@ if (others.length)
       .filter((g) => g.services.length > 0)
       .map((group, gi) => (
         <section
-          class:list={['group', { 'group--photo backdrop-host': group.background }]}
+          class="group"
           aria-labelledby={`group-${group.id}`}
+          data-backdrop={group.background || undefined}
         >
-          <SoftBackdrop src={group.background} />
           <div class="container">
             <header class="group__head" data-reveal>
               <span class="group__num" aria-hidden="true">
@@ -68,9 +72,6 @@ if (others.length)
 <style>
   .group {
     padding-block: clamp(2.5rem, 2rem + 3vw, 5rem);
-  }
-  .group--photo {
-    padding-block: clamp(4rem, 3rem + 4vw, 7rem);
   }
   .group__head {
     display: flex;

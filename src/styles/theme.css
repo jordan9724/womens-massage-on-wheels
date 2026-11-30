@@ -1,6 +1,7 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   THEME — colors and fonts for the whole site.
-   Desert palette: sandstone · sienna · dusty rose · sage · dirt · twilight blue
+   THEME: colors and fonts for the whole site.
+   Desert palette: sandstone · sienna · dusty rose · sage · dirt · twilight blue,
+   over a soft "desert sky at dusk" wash behind every page.
 
    To change a color, replace the code after the colon (e.g. #a0522d) with a
    new one. https://htmlcolorcodes.com/color-picker/ is handy for finding codes.
@@ -9,10 +10,15 @@
    ───────────────────────────────────────────────────────────────────────── */
 
 :root {
+  /* Dusk-sky wash over the background photos (top, middle, bottom of screen) */
+  --color-sky-top: #ebe3f0;        /* faint lavender */
+  --color-sky-middle: #f8e1df;     /* blush pink */
+  --color-sky-bottom: #f9e0cc;     /* warm peach */
+
   /* Backgrounds */
-  --color-paper: #f6ece1;          /* main page background — pale sandstone */
-  --color-paper-light: #fbf6f0;    /* cards */
-  --color-sandstone: #ead6c0;      /* alternate sections */
+  --color-paper: #f8e8e3;          /* solid backgrounds: blush cream */
+  --color-paper-light: #fdf6f3;    /* cards */
+  --color-sandstone: #f1c9b3;      /* apricot-rose bands and badges */
   --color-sandstone-deep: #d4ae86; /* desert sun & golden details (decoration) */
   --color-twilight: #3a4566;       /* dark sections: booking band & footer */
 
