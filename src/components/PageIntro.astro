@@ -1,0 +1,56 @@
+---
+// The opening heading block used on Services, About and Contact.
+import { accent } from '../lib/content';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  intro?: string;
+}
+const { eyebrow, heading, intro } = Astro.props;
+---
+
+<section class="intro container">
+  <svg class="intro__swirl draw" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <path
+      pathLength="1"
+      d="M100 100c0-8 12-8 12 0 0 14-24 14-24 0 0-22 36-22 36 0 0 30-48 30-48 0 0-38 60-38 60 0 0 46-72 46-72 0"
+    />
+  </svg>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h1 set:html={accent(heading)} />
+  {intro && <p class="lede">{intro}</p>}
+  <slot />
+</section>
+
+<style>
+  .intro {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(2rem, 1.5rem + 3vw, 4rem);
+  }
+  .intro h1 {
+    max-width: 14ch;
+  }
+  .intro .lede {
+    max-width: 46ch;
+  }
+  .intro__swirl {
+    position: absolute;
+    right: 0;
+    top: 1.5rem;
+    width: clamp(8rem, 6rem + 10vw, 16rem);
+    fill: none;
+    stroke: var(--color-ochre);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    opacity: 0.8;
+    animation: spin 60s linear infinite;
+    z-index: -1;
+  }
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+</style>

@@ -1,0 +1,142 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Wave from './Wave.astro';
+import { getSettings, telHref, url } from '../lib/content';
+
+const s = await getSettings();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <Wave color="var(--color-night)" variant={2} />
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo class="site-footer__mark" />
+      <p class="site-footer__name">{s.businessName}</p>
+      <p>
+        {s.therapistName}{s.credentials && `, ${s.credentials}`}
+        {s.license && <><br />License {s.license}</>}
+      </p>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="site-footer__heading">Explore</h2>
+      <ul>
+        <li><a href={url('/')}>Home</a></li>
+        <li><a href={url('/services/')}>Services &amp; pricing</a></li>
+        <li><a href={url('/about/')}>About</a></li>
+        <li><a href={url('/contact/')}>Contact</a></li>
+        <li><a href={s.bookingUrl}>Book online</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="site-footer__heading">Reach out</h2>
+      <ul>
+        <li>
+          <a href={telHref(s.phone)}><Icon name="phone" /> {s.phone}</a>
+        </li>
+        <li>
+          <a href={`mailto:${s.email}`}><Icon name="mail" /> {s.email}</a>
+        </li>
+        {
+          s.facebookUrl && (
+            <li>
+              <a href={s.facebookUrl}><Icon name="facebook" /> Facebook</a>
+            </li>
+          )
+        }
+        {
+          s.instagramUrl && (
+            <li>
+              <a href={s.instagramUrl}><Icon name="instagram" /> Instagram</a>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__base">
+    <p>© {year} {s.businessName}</p>
+    <p>Made with care, rooted in nature.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    margin-top: 5rem;
+    padding-top: 4rem;
+    background: var(--color-night);
+    color: var(--color-on-night);
+    font-size: 1rem;
+  }
+  .site-footer a {
+    color: var(--color-on-night);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    word-break: break-word;
+  }
+  .site-footer a:hover {
+    color: var(--color-blush);
+    text-decoration: underline;
+  }
+  .site-footer :global(.icon) {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+  }
+  .site-footer :focus-visible {
+    outline-color: var(--color-blush);
+  }
+  .site-footer__grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    padding-bottom: 3rem;
+  }
+  .site-footer__brand :global(.site-footer__mark) {
+    width: 3.5rem;
+    height: 3.5rem;
+    color: var(--color-on-night);
+    margin-bottom: 1rem;
+  }
+  .site-footer__name {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .site-footer__heading {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-blush);
+    margin-bottom: 1rem;
+  }
+  .site-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .site-footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem 2rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-on-night) 20%, transparent);
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+  .site-footer__base p {
+    margin: 0;
+  }
+</style>

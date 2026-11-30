@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroArt from '../components/art/HeroArt.astro';
+import ArchScene from '../components/art/ArchScene.astro';
+import Marquee from '../components/Marquee.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import { accent, getPage, getServices, getSettings, url } from '../lib/content';
+
+const settings = await getSettings();
+const { data: page } = await getPage('homePage');
+const services = await getServices();
+const featured = services.filter((s) => s.data.featured);
+const about = await getPage('aboutPage');
+---
+
+<BaseLayout title={page.title}>
+  <!-- Opening -->
+  <section class="hero container">
+    <div class="hero__text">
+      <p class="eyebrow">{page.hero.eyebrow}</p>
+      <h1 set:html={accent(page.hero.heading)} />
+      <p class="lede">{page.hero.text}</p>
+      <div class="button-row">
+        <a class="button" href={settings.bookingUrl}>
+          <Icon name="calendar" /> Book an appointment
+        </a>
+        <a class="button button--ghost" href={url('/services/')}>
+          Explore services <Icon name="arrow" />
+        </a>
+      </div>
+      <p class="hero__sign">
+        — {settings.therapistName}{settings.credentials && `, ${settings.credentials}`}
+      </p>
+    </div>
+    <HeroArt />
+  </section>
+
+  <Marquee words={page.marquee} />
+
+  <!-- Where -->
+  <section class="section places" aria-labelledby="places-heading">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="places-heading" set:html={accent(page.places.heading)} />
+      </div>
+      <ol class="places__list">
+        {
+          page.places.items.map((place, i) => (
+            <li class="place" data-reveal style={`--delay:${i * 110}`}>
+              <span class="place__num" aria-hidden="true">
+                0{i + 1}
+              </span>
+              <span class="place__icon">
+                <Icon name={place.icon} />
+              </span>
+              <h3>{place.title}</h3>
+              <p class="place__sub">{place.subtitle}</p>
+              <p>{place.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Featured services -->
+  {
+    featured.length > 0 && (
+      <section class="section section--sand" aria-labelledby="services-heading">
+        <Wave color="var(--color-sand)" />
+        <div class="container">
+          <div class="section-head section-head--split" data-reveal>
+            <h2 id="services-heading" set:html={accent(page.services.heading)} />
+            <div>
+              <p class="lede">{page.services.text}</p>
+              <a class="button button--ghost" href={url('/services/')}>
+                Full menu &amp; pricing <Icon name="arrow" />
+              </a>
+            </div>
+          </div>
+          <div class="card-grid">
+            {featured.map((service, i) => (
+              <ServiceCard service={service} bookingUrl={settings.bookingUrl} index={i} />
+            ))}
+          </div>
+        </div>
+        <Wave color="var(--color-paper)" flip variant={2} />
+      </section>
+    )
+  }
+
+  <!-- About teaser -->
+  <section class="section meet" aria-labelledby="meet-heading">
+    <div class="container meet__grid">
+      <div class="meet__art" data-reveal>
+        <ArchScene src={about.data.photo ? url(about.data.photo) : undefined} alt={about.data.photoAlt} />
+      </div>
+      <div class="meet__text" data-reveal style="--delay:150">
+        <h2 id="meet-heading" set:html={accent(page.about.heading)} />
+        <blockquote class="meet__quote">
+          <svg class="meet__mark draw" viewBox="0 0 60 44" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M24 6C12 10 4 18 4 30c0 6 4 10 9 10s9-4 9-9-4-8-9-8" />
+            <path style="--i:1" pathLength="1" d="M56 6C44 10 36 18 36 30c0 6 4 10 9 10s9-4 9-9-4-8-9-8" />
+          </svg>
+          <p>{page.about.quote}</p>
+        </blockquote>
+        <p>{page.about.text}</p>
+        <a class="button button--ghost" href={url('/about/')}>
+          Read Ciara's story <Icon name="arrow" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading={page.cta.heading} text={page.cta.text} />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    display: grid;
+    align-items: center;
+    gap: 2rem 3rem;
+    padding-block: clamp(2rem, 1rem + 4vw, 5rem) clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  @media (min-width: 56rem) {
+    .hero {
+      grid-template-columns: 1.15fr 1fr;
+    }
+  }
+  .hero h1 {
+    max-width: 12ch;
+  }
+  .hero .lede {
+    margin-bottom: 2rem;
+  }
+  .hero__text > * {
+    animation: rise-in 1s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  }
+  .hero__text > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .hero__text > :nth-child(3) {
+    animation-delay: 0.24s;
+  }
+  .hero__text > :nth-child(4) {
+    animation-delay: 0.36s;
+  }
+  .hero__text > :nth-child(5) {
+    animation-delay: 0.48s;
+  }
+  .hero__sign {
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--color-bark-soft);
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  /* Places */
+  .places__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+    counter-reset: place;
+  }
+  .place {
+    position: relative;
+    padding-top: 1.5rem;
+    border-top: 1.5px solid var(--color-bark);
+  }
+  .place__num {
+    position: absolute;
+    top: 1.25rem;
+    right: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--color-bark-soft);
+  }
+  .place__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1.25rem;
+    border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
+    background: var(--color-sand);
+    color: var(--color-moss);
+    transition:
+      border-radius 0.8s ease,
+      background-color 0.4s ease,
+      color 0.4s ease,
+      transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .place__icon :global(.icon) {
+    width: 2rem;
+    height: 2rem;
+  }
+  .place:hover .place__icon {
+    border-radius: 58% 42% 56% 44% / 44% 58% 42% 56%;
+    background: var(--color-moss);
+    color: var(--color-paper-light);
+    transform: rotate(-8deg) scale(1.05);
+  }
+  .place h3 {
+    margin-bottom: 0.2rem;
+  }
+  .place__sub {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--color-clay);
+    margin-bottom: 0.75rem;
+  }
+  .place p:last-child {
+    color: var(--color-bark-soft);
+    font-size: 1.05rem;
+  }
+
+  /* Featured services */
+  .section-head--split {
+    max-width: none;
+    display: grid;
+    gap: 1rem 4rem;
+    align-items: end;
+  }
+  @media (min-width: 56rem) {
+    .section-head--split {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .section-head--split .lede {
+    margin-bottom: 1.5rem;
+  }
+  .card-grid {
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+  .section--sand {
+    margin-block: 3rem;
+  }
+  /* Second wave: paper-colored, carving the bottom edge of the sand section */
+  .section--sand > :global(.wave--flip:last-child) {
+    top: auto;
+    bottom: -1px;
+    transform: scaleX(-1);
+  }
+
+  /* Meet Ciara */
+  .meet__grid {
+    display: grid;
+    gap: 3rem 5rem;
+    align-items: center;
+  }
+  @media (min-width: 56rem) {
+    .meet__grid {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+  }
+  .meet__art {
+    max-width: 22rem;
+    width: 100%;
+    margin-inline: auto;
+    rotate: -2deg;
+  }
+  .meet__quote {
+    position: relative;
+    margin: 0 0 1.5rem;
+    padding-left: 0;
+  }
+  .meet__mark {
+    width: 3.5rem;
+    margin-bottom: 0.75rem;
+    fill: none;
+    stroke: var(--color-clay);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .meet__quote p {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+    font-style: italic;
+    font-weight: 340;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    line-height: 1.35;
+    color: var(--color-bark);
+  }
+  .meet__text > p:not(blockquote p) {
+    color: var(--color-bark-soft);
+    max-width: 52ch;
+    margin-bottom: 1.75rem;
+  }
+</style>

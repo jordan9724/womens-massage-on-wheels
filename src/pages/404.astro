@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { url } from '../lib/content';
+---
+
+<BaseLayout title="Page not found">
+  <PageIntro
+    eyebrow="404"
+    heading="This path has *wandered off*"
+    intro="The page you're looking for isn't here. Let's get you back somewhere calm."
+  >
+    <div class="button-row" style="margin-top: 2rem">
+      <a class="button" href={url('/')}>Back to home</a>
+      <a class="button button--ghost" href={url('/services/')}>See services</a>
+    </div>
+  </PageIntro>
+</BaseLayout>

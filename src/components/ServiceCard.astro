@@ -1,0 +1,154 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { url } from '../lib/content';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+  bookingUrl: string;
+  index?: number;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { service, bookingUrl, index = 0, headingLevel: Heading = 'h3' } = Astro.props;
+const { name, price, duration, booking, note } = service.data;
+const { Content } = await render(service);
+const shape = index % 3;
+---
+
+<article class:list={['service', `service--shape-${shape}`]} data-reveal style={`--delay:${(index % 3) * 120}`}>
+  <div class="service__stamp" aria-hidden="true">
+    <span class="service__price">{price}</span>
+    <span class="service__duration">{duration}</span>
+  </div>
+
+  <Heading class="service__name">{name}</Heading>
+  <p class="sr-only">{price} for {duration}.</p>
+
+  <div class="service__body"><Content /></div>
+  {note && <p class="service__note">{note}</p>}
+
+  <div class="service__action">
+    {
+      booking === 'online' ? (
+        <a class="service__link" href={bookingUrl}>
+          Book online<span class="sr-only">: {name}</span>
+          <Icon name="arrow" />
+        </a>
+      ) : (
+        <a class="service__link" href={url('/contact/')}>
+          Contact to book<span class="sr-only">: {name}</span>
+          <Icon name="arrow" />
+        </a>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .service {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 2.25rem 2rem 1.75rem;
+    background: var(--color-paper-light);
+    border: 1.5px solid color-mix(in srgb, var(--color-bark) 16%, transparent);
+    transition:
+      border-radius 0.8s cubic-bezier(0.3, 0.8, 0.3, 1),
+      transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1),
+      box-shadow 0.6s ease;
+  }
+  /* Three slightly different river-stone silhouettes */
+  .service--shape-0 {
+    border-radius: 2.5rem 1.25rem 2.75rem 1.5rem;
+  }
+  .service--shape-1 {
+    border-radius: 1.25rem 2.75rem 1.5rem 2.5rem;
+  }
+  .service--shape-2 {
+    border-radius: 2.75rem 2rem 1.25rem 2.75rem;
+  }
+  .service:hover {
+    border-radius: 3rem;
+    transform: translateY(-4px) rotate(-0.4deg);
+    box-shadow: 0 1.25rem 2.5rem -1.5rem color-mix(in srgb, var(--color-bark) 45%, transparent);
+  }
+
+  .service__stamp {
+    align-self: flex-start;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    width: 6.25rem;
+    aspect-ratio: 1;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: var(--color-sand);
+    color: var(--color-bark);
+    outline: 1.5px dashed color-mix(in srgb, var(--color-clay) 70%, transparent);
+    outline-offset: -0.45rem;
+    transform: rotate(-8deg);
+    transition: transform 0.8s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .service:hover .service__stamp {
+    transform: rotate(6deg) scale(1.04);
+  }
+  .service__price {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .service__duration {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-bark-soft);
+    max-width: 5rem;
+    line-height: 1.25;
+    margin-top: 0.3rem;
+  }
+
+  .service__name {
+    margin-bottom: 0.6rem;
+  }
+  .service__body {
+    color: var(--color-bark-soft);
+    font-size: 1.05rem;
+  }
+  .service__body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .service__note {
+    margin: 1rem 0 0;
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--color-ochre);
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+  .service__action {
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+  .service__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--color-clay-deep);
+    text-decoration: none;
+    min-height: 2.75rem;
+  }
+  .service__link :global(.icon) {
+    width: 1.2rem;
+    height: 1.2rem;
+    transition: transform 0.35s ease;
+  }
+  .service__link:hover {
+    text-decoration: underline;
+  }
+  .service__link:hover :global(.icon) {
+    transform: translateX(4px);
+  }
+</style>

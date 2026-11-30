@@ -1,0 +1,90 @@
+---
+// A gazebo among the trees — Ciara's vision for an outdoor practice.
+---
+
+<svg class="gazebo draw" viewBox="0 0 520 360" aria-hidden="true" focusable="false">
+  <circle class="gazebo__sun" cx="400" cy="90" r="50" fill="var(--color-ochre)" opacity=".5" />
+  <path d="M10 284c80-34 170-46 250-30s170 14 250-6c14 22 4 40-20 50-90 34-260 40-400 26-60-6-96-20-80-40Z" fill="var(--color-sage)" opacity=".55" />
+
+  <g class="gazebo__tree" style="--o: 96px 290px">
+    <rect x="92" y="200" width="8" height="90" rx="3" fill="var(--color-bark-soft)" />
+    <circle cx="96" cy="170" r="48" fill="var(--color-moss)" />
+    <circle cx="70" cy="196" r="30" fill="var(--color-moss)" />
+    <circle cx="124" cy="192" r="32" fill="var(--color-moss)" opacity=".85" />
+  </g>
+  <g class="gazebo__tree gazebo__tree--b" style="--o: 446px 296px">
+    <rect x="442" y="214" width="7" height="82" rx="3" fill="var(--color-bark-soft)" />
+    <circle cx="446" cy="190" r="38" fill="var(--color-moss)" opacity=".9" />
+    <circle cx="470" cy="214" r="24" fill="var(--color-moss)" opacity=".8" />
+  </g>
+
+  <g fill="none" stroke="var(--color-bark)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path style="--i:0" pathLength="1" d="M190 170 260 112l70 58" />
+    <path style="--i:1" pathLength="1" d="M180 172h160" />
+    <path style="--i:1" pathLength="1" d="M260 112v-14" />
+    <path style="--i:2" pathLength="1" d="M196 172v112M324 172v112M244 172v112M276 172v112" />
+    <path style="--i:3" pathLength="1" d="M196 186c16 14 32 14 48 0 10 10 22 10 32 0 16 14 32 14 48 0" />
+    <path style="--i:3" pathLength="1" d="M222 258h76v-12h-76Z" />
+    <path style="--i:4" pathLength="1" d="M170 286c60-6 120-6 180 0" />
+  </g>
+
+  <g class="gazebo__leaves" fill="var(--color-clay)">
+    <path d="M150 90c-6-8-6-18 0-24 6 6 6 16 0 24Z" />
+    <path d="M360 140c-8-4-12-12-10-20 8 2 12 10 10 20Z" opacity=".8" />
+    <path d="M300 60c-4-8-2-16 4-20 4 8 2 16-4 20Z" opacity=".7" />
+  </g>
+</svg>
+
+<style>
+  .gazebo {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .gazebo__tree {
+    transform-origin: var(--o);
+    animation: tree-sway 9s ease-in-out infinite alternate;
+  }
+  .gazebo__tree--b {
+    animation-duration: 11s;
+    animation-direction: alternate-reverse;
+  }
+  .gazebo__sun {
+    animation: glow 8s ease-in-out infinite alternate;
+    transform-origin: 400px 90px;
+  }
+  .gazebo__leaves path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fall 12s ease-in-out infinite;
+  }
+  .gazebo__leaves path:nth-child(2) {
+    animation-delay: -4s;
+  }
+  .gazebo__leaves path:nth-child(3) {
+    animation-delay: -8s;
+  }
+  @keyframes tree-sway {
+    from {
+      transform: rotate(-1.5deg);
+    }
+    to {
+      transform: rotate(1.5deg);
+    }
+  }
+  @keyframes glow {
+    to {
+      transform: scale(1.08);
+      opacity: 0.65;
+    }
+  }
+  @keyframes fall {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate(14px, 18px) rotate(40deg);
+    }
+  }
+</style>

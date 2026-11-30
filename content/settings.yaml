@@ -1,0 +1,36 @@
+# ─────────────────────────────────────────────────────────────────────────
+#  SITE SETTINGS
+#  Contact details and links used all over the site (header, footer,
+#  contact page, buttons). Change them here once and every page updates.
+#
+#  Tips:
+#   • Keep the text after the colon. Wrap it in "quotes" if it contains a
+#     colon (:) or starts with a symbol.
+#   • To hide an optional item, leave it as empty quotes: ""
+# ─────────────────────────────────────────────────────────────────────────
+
+businessName: "Women's Massage on Wheels"
+therapistName: "Ciara Roth"
+credentials: "LMT"                 # shown after the name, e.g. "Ciara Roth, LMT"
+license: "CSL-0000619"             # massage license number (shown in the footer)
+
+# One short line that describes the practice (used by Google & link previews)
+description: "Mobile massage therapy for women of all stages in life — in your home, office, outdoors, and at events."
+
+phone: "(913) 265-4353"
+email: "womensmassageonwheels@gmail.com"
+
+# Online booking page (Square). Every "Book" button goes here.
+bookingUrl: "https://square.site/book/LH99AP9P34NP7/womens-massage-on-wheels"
+
+facebookUrl: "https://www.facebook.com/share/1AHVgWC5DZ/"
+instagramUrl: ""                   # optional
+
+# Optional — shown on the contact page when filled in
+serviceArea: ""                    # e.g. "Kansas City metro & surrounding areas"
+hours: ""                          # e.g. "Mon – Sat, 9am – 7pm, by appointment"
+
+# Optional contact form. Leave empty to hide the form.
+# To turn it on, create a free form at https://formspree.io and paste the
+# form's address here, e.g. "https://formspree.io/f/abcdwxyz"
+contactFormUrl: ""

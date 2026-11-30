@@ -1,0 +1,256 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Icon from '../components/Icon.astro';
+import { getPage, getSettings, smsHref, telHref } from '../lib/content';
+import type { ComponentProps } from 'astro/types';
+
+type Way = { icon: ComponentProps<typeof Icon>['name']; label: string; value: string; href: string };
+
+const s = await getSettings();
+const { data: page } = await getPage('contactPage');
+
+const ways = ([
+  { icon: 'calendar', label: 'Book online', value: 'Pick a time that suits you', href: s.bookingUrl },
+  { icon: 'phone', label: 'Call', value: s.phone, href: telHref(s.phone) },
+  { icon: 'message', label: 'Text', value: s.phone, href: smsHref(s.phone) },
+  { icon: 'mail', label: 'Email', value: s.email, href: `mailto:${s.email}` },
+  { icon: 'facebook', label: 'Facebook', value: 'Follow along & message', href: s.facebookUrl },
+  { icon: 'instagram', label: 'Instagram', value: 'Follow along', href: s.instagramUrl },
+] satisfies Way[]).filter((way) => way.href); // links left empty in settings.yaml are skipped
+---
+
+<BaseLayout title={page.title}>
+  <PageIntro eyebrow="Contact" heading={page.heading} intro={page.intro} />
+
+  <section class="container" aria-label="Ways to reach me">
+    <ul class="ways">
+      {
+        ways.map((way, i) => (
+          <li data-reveal style={`--delay:${(i % 3) * 100}`}>
+            <a class="way" href={way.href}>
+              <span class="way__icon">
+                <Icon name={way.icon} />
+              </span>
+              <span class="way__label">{way.label}</span>
+              <span class="way__value">{way.value}</span>
+              <Icon name="arrow" class="way__arrow" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      (s.serviceArea || s.hours) && (
+        <dl class="details" data-reveal>
+          {s.serviceArea && (
+            <div>
+              <dt>
+                <Icon name="pin" /> Service area
+              </dt>
+              <dd>{s.serviceArea}</dd>
+            </div>
+          )}
+          {s.hours && (
+            <div>
+              <dt>
+                <Icon name="clock" /> Hours
+              </dt>
+              <dd>{s.hours}</dd>
+            </div>
+          )}
+        </dl>
+      )
+    }
+  </section>
+
+  {
+    s.contactFormUrl && (
+      <section class="container form-wrap" aria-labelledby="form-heading">
+        <div class="form-card" data-reveal>
+          <h2 id="form-heading">Send a message</h2>
+          <form action={s.contactFormUrl} method="POST" class="form">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="f-phone">
+                Phone <span class="optional">(optional)</span>
+              </label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="field field--full">
+              <label for="f-message">How can I help?</label>
+              <textarea id="f-message" name="message" rows="5" required />
+            </div>
+            <button class="button" type="submit">
+              Send message <Icon name="arrow" />
+            </button>
+          </form>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .ways {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  }
+  .way {
+    position: relative;
+    display: grid;
+    gap: 0.2rem;
+    height: 100%;
+    padding: 1.75rem 1.75rem 1.5rem;
+    border: 1.5px solid color-mix(in srgb, var(--color-bark) 18%, transparent);
+    border-radius: 2rem 1rem 2rem 1rem;
+    background: var(--color-paper-light);
+    color: var(--color-bark);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      border-radius 0.7s ease,
+      color 0.4s ease,
+      border-color 0.4s ease;
+  }
+  /* A wash of color rises from the bottom on hover */
+  .way::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-moss);
+    clip-path: ellipse(80% 0% at 50% 100%);
+    transition: clip-path 0.7s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+  .way:hover {
+    color: var(--color-paper-light);
+    border-color: var(--color-moss);
+    border-radius: 1rem 2rem 1rem 2rem;
+  }
+  .way:hover::before {
+    clip-path: ellipse(120% 140% at 50% 100%);
+  }
+  .way__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: var(--color-sand);
+    color: var(--color-clay-deep);
+  }
+  .way__icon :global(.icon) {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  .way__label {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+  .way__value {
+    font-size: 1rem;
+    opacity: 0.85;
+    word-break: break-word;
+  }
+  .way :global(.way__arrow) {
+    position: absolute;
+    top: 1.75rem;
+    right: 1.75rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    transition: transform 0.4s ease;
+  }
+  .way:hover :global(.way__arrow) {
+    transform: translateX(4px) rotate(-30deg);
+  }
+
+  .details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 4rem;
+    margin: 3rem 0 0;
+  }
+  .details dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-moss);
+  }
+  .details dt :global(.icon) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .details dd {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+  }
+
+  .form-wrap {
+    padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .form-card {
+    max-width: 48rem;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    border-radius: 2.5rem 1.25rem 2.5rem 1.25rem;
+    background: var(--color-sand);
+  }
+  .form {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .field--full {
+    grid-column: 1 / -1;
+  }
+  .field label {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .optional {
+    font-weight: 400;
+    color: var(--color-bark-soft);
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--color-bark-soft);
+    border-radius: 0.9rem;
+    background: var(--color-paper-light);
+    color: var(--color-bark);
+    font: inherit;
+    font-size: 1rem;
+  }
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    border-color: var(--color-clay);
+  }
+  .form .button {
+    justify-self: start;
+  }
+</style>

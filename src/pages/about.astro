@@ -1,0 +1,131 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ArchScene from '../components/art/ArchScene.astro';
+import GazeboScene from '../components/art/GazeboScene.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Wave from '../components/Wave.astro';
+import { accent, getPage, getSettings, url } from '../lib/content';
+
+const settings = await getSettings();
+const entry = await getPage('aboutPage');
+const page = entry.data;
+const { Content } = await render(entry);
+const { data: home } = await getPage('homePage');
+const visionParagraphs = page.vision.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+---
+
+<BaseLayout title={page.title}>
+  <PageIntro eyebrow="About" heading={page.heading} />
+
+  <section class="container story">
+    <div class="story__art" data-reveal>
+      <ArchScene src={page.photo ? url(page.photo) : undefined} alt={page.photoAlt} />
+      <dl class="story__facts">
+        <div>
+          <dt>Therapist</dt>
+          <dd>{settings.therapistName}{settings.credentials && `, ${settings.credentials}`}</dd>
+        </div>
+        {
+          settings.license && (
+            <div>
+              <dt>License</dt>
+              <dd>{settings.license}</dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>Focus</dt>
+          <dd>Women of all stages in life</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="prose story__text" data-reveal style="--delay:150">
+      <Content />
+    </div>
+  </section>
+
+  <section class="section section--sand vision" aria-labelledby="vision-heading">
+    <Wave color="var(--color-sand)" />
+    <div class="container vision__grid">
+      <div data-reveal>
+        <p class="eyebrow">Looking ahead</p>
+        <h2 id="vision-heading" set:html={accent(page.vision.heading)} />
+        {visionParagraphs.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="vision__art" data-reveal style="--delay:200">
+        <GazeboScene />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading={home.cta.heading} text={home.cta.text} />
+</BaseLayout>
+
+<style>
+  .story {
+    display: grid;
+    gap: 3rem 5rem;
+    align-items: start;
+    padding-bottom: clamp(4rem, 3rem + 4vw, 7rem);
+  }
+  @media (min-width: 56rem) {
+    .story {
+      grid-template-columns: 0.75fr 1.25fr;
+    }
+    .story__art {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+  .story__art {
+    max-width: 22rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .story__facts {
+    margin: 2.5rem 0 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .story__facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px dashed color-mix(in srgb, var(--color-bark) 35%, transparent);
+  }
+  .story__facts dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-moss);
+  }
+  .story__facts dd {
+    margin: 0;
+    text-align: right;
+    font-family: var(--font-display);
+  }
+  .story__text {
+    font-size: 1.2rem;
+  }
+
+  .vision {
+    margin-top: 2rem;
+  }
+  .vision__grid {
+    display: grid;
+    gap: 3rem 5rem;
+    align-items: center;
+  }
+  @media (min-width: 56rem) {
+    .vision__grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+  .vision__grid p:not(.eyebrow) {
+    max-width: 60ch;
+  }
+</style>

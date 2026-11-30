@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { getPage, getServices, getSettings, url } from '../lib/content';
+
+const settings = await getSettings();
+const { data: page } = await getPage('servicesPage');
+const { data: home } = await getPage('homePage');
+const services = await getServices();
+
+const groups = page.categories.map((cat) => ({
+  ...cat,
+  services: services.filter((s) => s.data.category === cat.id),
+}));
+// Services whose category doesn't match any group still appear, at the end.
+const knownIds = new Set(page.categories.map((c) => c.id));
+const others = services.filter((s) => !knownIds.has(s.data.category));
+if (others.length) groups.push({ id: 'more', title: 'More services', text: '', services: others });
+---
+
+<BaseLayout title={page.title}>
+  <PageIntro eyebrow="Services" heading={page.heading} intro={page.intro}>
+    <div class="button-row">
+      <a class="button" href={settings.bookingUrl}><Icon name="calendar" /> Book online</a>
+      <a class="button button--ghost" href={url('/contact/')}>Ask about a custom plan</a>
+    </div>
+  </PageIntro>
+
+  {
+    groups
+      .filter((g) => g.services.length > 0)
+      .map((group, gi) => (
+        <section class="group container" aria-labelledby={`group-${group.id}`}>
+          <header class="group__head" data-reveal>
+            <span class="group__num" aria-hidden="true">
+              {String(gi + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h2 id={`group-${group.id}`}>{group.title}</h2>
+              {group.text && <p>{group.text}</p>}
+            </div>
+          </header>
+          <div class="card-grid">
+            {group.services.map((service, i) => (
+              <ServiceCard service={service} bookingUrl={settings.bookingUrl} index={i} />
+            ))}
+          </div>
+        </section>
+      ))
+  }
+
+  <CtaBand heading={home.cta.heading} text={home.cta.text} />
+</BaseLayout>
+
+<style>
+  .group {
+    padding-block: clamp(2.5rem, 2rem + 3vw, 5rem);
+  }
+  .group__head {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding-top: 1.5rem;
+    margin-bottom: 2.5rem;
+    border-top: 1.5px solid var(--color-bark);
+  }
+  .group__num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--color-clay);
+  }
+  .group__head h2 {
+    margin-bottom: 0.3rem;
+  }
+  .group__head p {
+    color: var(--color-bark-soft);
+    margin: 0;
+    max-width: 52ch;
+  }
+  .card-grid {
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+  .button-row {
+    margin-top: 2rem;
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+// Logo mark: a wheel whose spokes are leaves — "massage on wheels", rooted in nature.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const leaves = [0, 72, 144, 216, 288];
+---
+
+<svg class:list={['logo-mark', className]} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" />
+  <g class="logo-mark__leaves">
+    {
+      leaves.map((deg, i) => (
+        <path
+          d="M24 24c-3-4-3-10 0-15 3 5 3 11 0 15Z"
+          transform={`rotate(${deg} 24 24)`}
+          fill={i % 2 ? 'var(--color-moss)' : 'var(--color-clay)'}
+        />
+      ))
+    }
+  </g>
+  <circle cx="24" cy="24" r="2.6" fill="var(--color-ochre)" />
+</svg>
+
+<style>
+  .logo-mark {
+    color: var(--color-bark);
+  }
+  .logo-mark__leaves {
+    transform-origin: 24px 24px;
+    transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  :global(a:hover) > .logo-mark .logo-mark__leaves {
+    transform: rotate(144deg);
+  }
+</style>
