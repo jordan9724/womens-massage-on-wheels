@@ -4,9 +4,9 @@
 
 title: "About Ciara"
 # Soft photo that stays behind the whole page as you scroll ("" for none)
-pageBackground: "/images/cactus-blossoms.webp"
+pageBackground: "/images/hero-roses.webp"
 heading: "About the *therapist*"
-headerImage: "/images/cactus-blossoms.webp"   # soft background behind the page title
+headerImage: "/images/cactus-blossoms.webp"   # photo while the page title is on screen
 
 # Optional photo of Ciara. Put the image in the public/images folder and
 # write its name here, e.g. "/images/ciara.jpg". Leave as "" to show the logo.
@@ -15,7 +15,7 @@ photoAlt: "Ciara Roth, licensed massage therapist"
 
 vision:
   heading: "A practice *under the trees*"
-  background: "/images/desert-flowers.webp"   # soft photo behind this section
+  background: "/images/desert-flowers.webp"   # photo the page fades to at this section
   text: |
     In the future, I am planning on building an outdoor massage practice. During the warmer months, I plan to set it up within a private gazebo. I am someone who's drawn towards nature and the outdoors for comfort, knowledge, safety and feeling at home. We belong to this planet just as the birds and the squirrels do.
 

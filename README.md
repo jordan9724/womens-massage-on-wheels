@@ -45,8 +45,10 @@ src/
 
 ## Design notes
 
-- **Palette:** desert tones of sandstone, sienna, dusty rose, sage, dirt and twilight
-  blue (tokens in `src/styles/theme.css`). Text/background pairs meet WCAG AA.
+- **Palette:** "desert rose": petal pink, rosewood and berry, coral sunset and
+  sage, with a dusk-violet booking band and footer and an orchid, rose and
+  coral sky wash (tokens in `src/styles/theme.css`). Text/background pairs
+  meet WCAG AA.
 - **Imagery:** Ciara's logo (portrait medallion, footer, share image), adobe
   arch frames, soft-focus floral backgrounds and a desert-twilight booking band.
   All photos are CC0 (see `IMAGE-CREDITS.md`).

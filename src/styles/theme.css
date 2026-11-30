@@ -1,9 +1,9 @@
 /* ─────────────────────────────────────────────────────────────────────────
    THEME: colors and fonts for the whole site.
-   Desert palette: sandstone · sienna · dusty rose · sage · dirt · twilight blue,
-   over a soft "desert sky at dusk" wash behind every page.
+   "Desert rose" palette: petal pink, rosewood, coral sunset and sage, under
+   a soft dusk-sky wash behind every page, with dusk violet for dark areas.
 
-   To change a color, replace the code after the colon (e.g. #a0522d) with a
+   To change a color, replace the code after the colon (e.g. #a8475a) with a
    new one. https://htmlcolorcodes.com/color-picker/ is handy for finding codes.
    Text colors are tested for readability; if you change them, check the new
    pair at https://webaim.org/resources/contrastchecker/ (aim for 4.5 or more).
@@ -11,27 +11,27 @@
 
 :root {
   /* Dusk-sky wash over the background photos (top, middle, bottom of screen) */
-  --color-sky-top: #ebe3f0;        /* faint lavender */
-  --color-sky-middle: #f8e1df;     /* blush pink */
-  --color-sky-bottom: #f9e0cc;     /* warm peach */
+  --color-sky-top: #efdbee;        /* orchid */
+  --color-sky-middle: #f8d5de;     /* rose pink */
+  --color-sky-bottom: #fbd8cd;     /* coral blush */
 
   /* Backgrounds */
-  --color-paper: #f8e8e3;          /* solid backgrounds: blush cream */
-  --color-paper-light: #fdf6f3;    /* cards */
-  --color-sandstone: #f1c9b3;      /* apricot-rose bands and badges */
-  --color-sandstone-deep: #d4ae86; /* desert sun & golden details (decoration) */
-  --color-twilight: #3a4566;       /* dark sections: booking band & footer */
+  --color-paper: #fbeaee;          /* solid backgrounds: pink cream */
+  --color-paper-light: #fff6f8;    /* cards */
+  --color-petal: #f0b7c4;          /* tinted bands and price badges */
+  --color-sunset: #eaa58e;         /* desert sun and warm details (decoration) */
+  --color-twilight: #45385e;       /* dark sections: booking band & footer (dusk violet) */
 
   /* Text */
-  --color-bark: #3b2a22;           /* main text */
-  --color-dirt: #6f5443;           /* secondary text */
-  --color-on-twilight: #f6ece1;    /* text on twilight sections */
+  --color-ink: #3d2430;            /* main text: deep plum-brown */
+  --color-ink-soft: #6b4552;       /* secondary text */
+  --color-on-twilight: #fbeaee;    /* text on dusk-violet sections */
 
   /* Accents */
-  --color-sienna: #a0522d;         /* links, highlighted words */
-  --color-sienna-deep: #84401f;    /* buttons */
-  --color-rose: #d4a5a5;           /* dusty rose (decoration) */
-  --color-rose-light: #ebc3be;     /* highlighted words on twilight sections */
+  --color-rosewood: #a8475a;       /* links, highlighted words */
+  --color-rosewood-deep: #8a3346;  /* buttons (berry) */
+  --color-rose: #e3a1b4;           /* dusty rose (decoration) */
+  --color-rose-light: #f4c3cf;     /* highlighted words on dusk-violet sections */
   --color-sage: #a3b18a;           /* soft green (decoration) */
   --color-sage-deep: #4f5c3f;      /* small labels, hover color */
 

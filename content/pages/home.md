@@ -42,7 +42,7 @@ places:
 services:
   heading: "Care shaped *around you*"
   text: "Every session is customizable. Here are a few favorites. See the full menu for everything I offer."
-  background: "/images/sage-dried-flowers.webp"
+  background: "/images/cactus-blossoms.webp"
 
 about:
   heading: "Meet *Ciara*"

@@ -99,7 +99,7 @@ const isCurrent = (href: string) => current.replace(/\/?$/, '/') === href;
   .site-header.is-scrolled {
     background: color-mix(in srgb, var(--color-paper) 88%, transparent);
     backdrop-filter: blur(10px);
-    box-shadow: 0 1px 0 color-mix(in srgb, var(--color-bark) 12%, transparent);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--color-ink) 12%, transparent);
   }
   /* Solid while the mobile menu is open (a blur would trap the fixed menu panel) */
   :global(.menu-open) .site-header {
@@ -118,7 +118,7 @@ const isCurrent = (href: string) => current.replace(/\/?$/, '/') === href;
     display: inline-flex;
     align-items: center;
     gap: 0.7rem;
-    color: var(--color-bark);
+    color: var(--color-ink);
     text-decoration: none;
   }
   .brand :global(.brand__mark) {
@@ -134,7 +134,7 @@ const isCurrent = (href: string) => current.replace(/\/?$/, '/') === href;
     border-radius: 50%;
     box-shadow:
       0 0 0 2px var(--color-paper),
-      0 0 0 3.5px var(--color-sienna);
+      0 0 0 3.5px var(--color-rosewood);
     transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1);
   }
   .brand:hover .brand__cameo {
@@ -155,7 +155,7 @@ const isCurrent = (href: string) => current.replace(/\/?$/, '/') === href;
     margin-top: 0.15rem;
   }
   .brand em {
-    color: var(--color-sienna);
+    color: var(--color-rosewood);
     font-variation-settings: 'SOFT' 100, 'WONK' 1;
   }
 
@@ -170,7 +170,7 @@ const isCurrent = (href: string) => current.replace(/\/?$/, '/') === href;
     position: relative;
     display: inline-block;
     padding: 0.6rem 0.9rem;
-    color: var(--color-bark);
+    color: var(--color-ink);
     font-weight: 500;
     text-decoration: none;
   }
@@ -185,7 +185,7 @@ const isCurrent = (href: string) => current.replace(/\/?$/, '/') === href;
   }
   .squiggle path {
     fill: none;
-    stroke: var(--color-sienna);
+    stroke: var(--color-rosewood);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-dasharray: 1;
@@ -219,10 +219,10 @@ const isCurrent = (href: string) => current.replace(/\/?$/, '/') === href;
       place-items: center;
       width: 3rem;
       height: 3rem;
-      border: 1.5px solid var(--color-bark);
+      border: 1.5px solid var(--color-ink);
       border-radius: 50%;
       background: transparent;
-      color: var(--color-bark);
+      color: var(--color-ink);
       cursor: pointer;
       position: relative;
       z-index: 2;

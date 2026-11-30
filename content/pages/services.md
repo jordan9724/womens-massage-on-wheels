@@ -7,10 +7,10 @@
 
 title: "Services & Pricing"
 # Soft photo that stays behind the whole page as you scroll ("" for none)
-pageBackground: "/images/desert-bloom.webp"
+pageBackground: "/images/pink-cosmos.webp"
 heading: "Services & *pricing*"
 intro: "Therapeutic or purely relaxing, every session can be modified and customized. Not sure what you need? Ask, and we'll create a custom plan together."
-headerImage: "/images/blurry-wildflowers.webp"   # soft background behind the page title
+headerImage: "/images/pale-cosmos.webp"   # photo while the page title is on screen
 
 categories:
   - id: for-you
@@ -19,9 +19,9 @@ categories:
   - id: on-site
     title: "For workplaces & gatherings"
     text: "Chair massage brought to your office or event. Please contact me directly to book these."
-    background: "/images/sage-dried-flowers.webp"
+    background: "/images/cactus-blossoms.webp"
   - id: little-ones
     title: "For little ones"
     text: "Gentle care for infants and children, with a parent or guardian."
-    background: "/images/pale-cosmos.webp"
+    background: "/images/hero-roses.webp"
 ---

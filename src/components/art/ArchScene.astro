@@ -24,11 +24,11 @@ const { src, alt = '', logo, logoAlt = '', class: className } = Astro.props;
       <svg class="arch__scene" viewBox="0 0 300 400" aria-hidden="true" focusable="false">
         <rect width="300" height="400" fill="var(--color-rose)" opacity=".55" />
         <circle class="arch__sun" cx="190" cy="150" r="46" fill="var(--color-paper-light)" />
-        <g class="arch__birds" fill="none" stroke="var(--color-bark)" stroke-width="1.6" stroke-linecap="round">
+        <g class="arch__birds" fill="none" stroke="var(--color-ink)" stroke-width="1.6" stroke-linecap="round">
           <path d="M70 110q6-6 12 0 6-6 12 0" />
           <path d="M98 92q4-4 8 0 4-4 8 0" />
         </g>
-        <path class="arch__hill arch__hill--1" d="M0 250c50-30 110-40 170-20s100 10 130-6V400H0Z" fill="var(--color-sandstone-deep)" />
+        <path class="arch__hill arch__hill--1" d="M0 250c50-30 110-40 170-20s100 10 130-6V400H0Z" fill="var(--color-sunset)" />
         <path class="arch__hill arch__hill--2" d="M0 300c60-34 120-30 170-12s90 16 130-4V400H0Z" fill="var(--color-sage)" />
         <path class="arch__hill arch__hill--3" d="M0 340c50-14 110-24 170-10s100 10 130 0V400H0Z" fill="var(--color-sage-deep)" />
         <path d="M60 340c0-20 0-40-2-56M58 296c-8-6-12-14-12-22 8 4 12 12 12 22ZM58 306c8-6 14-8 22-8-4 8-12 10-22 8Z" fill="none" stroke="var(--color-paper-light)" stroke-width="1.8" stroke-linecap="round" />
@@ -45,10 +45,10 @@ const { src, alt = '', logo, logoAlt = '', class: className } = Astro.props;
     aspect-ratio: 3 / 4;
     border-radius: 999px 999px 1.5rem 1.5rem;
     overflow: hidden;
-    background: var(--color-sandstone);
+    background: var(--color-petal);
     box-shadow:
       0 0 0 0.6rem var(--color-paper),
-      0 0 0 calc(0.6rem + 1.5px) var(--color-bark);
+      0 0 0 calc(0.6rem + 1.5px) var(--color-ink);
   }
   .arch__photo,
   .arch__scene {

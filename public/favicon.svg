@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <circle cx="24" cy="24" r="22" fill="#f6ece1" stroke="#3b2a22" stroke-width="2.5"/>
+  <circle cx="24" cy="24" r="22" fill="#fbeaee" stroke="#3d2430" stroke-width="2.5"/>
   <g>
-    <path d="M24 24c-3-4-3-10 0-15 3 5 3 11 0 15Z" fill="#a0522d"/>
-    <path d="M24 24c-3-4-3-10 0-15 3 5 3 11 0 15Z" fill="#5d6b4b" transform="rotate(72 24 24)"/>
-    <path d="M24 24c-3-4-3-10 0-15 3 5 3 11 0 15Z" fill="#a0522d" transform="rotate(144 24 24)"/>
-    <path d="M24 24c-3-4-3-10 0-15 3 5 3 11 0 15Z" fill="#5d6b4b" transform="rotate(216 24 24)"/>
-    <path d="M24 24c-3-4-3-10 0-15 3 5 3 11 0 15Z" fill="#a0522d" transform="rotate(288 24 24)"/>
+    <path d="M24 24c-3-4-3-10 0-15 3 5 3 11 0 15Z" fill="#a8475a"/>
+    <path d="M24 24c-3-4-3-10 0-15 3 5 3 11 0 15Z" fill="#4f5c3f" transform="rotate(72 24 24)"/>
+    <path d="M24 24c-3-4-3-10 0-15 3 5 3 11 0 15Z" fill="#a8475a" transform="rotate(144 24 24)"/>
+    <path d="M24 24c-3-4-3-10 0-15 3 5 3 11 0 15Z" fill="#4f5c3f" transform="rotate(216 24 24)"/>
+    <path d="M24 24c-3-4-3-10 0-15 3 5 3 11 0 15Z" fill="#a8475a" transform="rotate(288 24 24)"/>
   </g>
-  <circle cx="24" cy="24" r="2.6" fill="#d4ae86"/>
+  <circle cx="24" cy="24" r="2.6" fill="#eaa58e"/>
 </svg>

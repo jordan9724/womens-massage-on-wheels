@@ -75,7 +75,7 @@ const online = booking === 'online';
     flex-direction: column;
     padding: 2.25rem 2rem 1.75rem;
     background: var(--color-paper-light);
-    border: 1.5px solid color-mix(in srgb, var(--color-bark) 16%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
     transition:
       border-radius 0.8s cubic-bezier(0.3, 0.8, 0.3, 1),
       transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1),
@@ -94,7 +94,7 @@ const online = booking === 'online';
   .service:hover {
     border-radius: 3rem;
     transform: translateY(-4px) rotate(-0.4deg);
-    box-shadow: 0 1.25rem 2.5rem -1.5rem color-mix(in srgb, var(--color-bark) 45%, transparent);
+    box-shadow: 0 1.25rem 2.5rem -1.5rem color-mix(in srgb, var(--color-ink) 45%, transparent);
   }
 
   .service__stamp {
@@ -106,9 +106,9 @@ const online = booking === 'online';
     aspect-ratio: 1;
     margin-bottom: 1.25rem;
     border-radius: 50%;
-    background: var(--color-sandstone);
-    color: var(--color-bark);
-    outline: 1.5px dashed color-mix(in srgb, var(--color-sienna) 70%, transparent);
+    background: var(--color-petal);
+    color: var(--color-ink);
+    outline: 1.5px dashed color-mix(in srgb, var(--color-rosewood) 70%, transparent);
     outline-offset: -0.45rem;
     transform: rotate(-8deg);
     transition: transform 0.8s cubic-bezier(0.3, 1.4, 0.5, 1);
@@ -127,7 +127,7 @@ const online = booking === 'online';
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-dirt);
+    color: var(--color-ink-soft);
     max-width: 5rem;
     line-height: 1.25;
     margin-top: 0.3rem;
@@ -137,7 +137,7 @@ const online = booking === 'online';
     margin-bottom: 0.6rem;
   }
   .service__body {
-    color: var(--color-dirt);
+    color: var(--color-ink-soft);
     font-size: 1.05rem;
   }
   .service__body :global(p:last-child) {
@@ -146,7 +146,7 @@ const online = booking === 'online';
   .service__note {
     margin: 1rem 0 0;
     padding-left: 0.9rem;
-    border-left: 3px solid var(--color-sandstone-deep);
+    border-left: 3px solid var(--color-sunset);
     font-size: 0.95rem;
     font-style: italic;
   }
@@ -155,7 +155,7 @@ const online = booking === 'online';
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-dirt);
+    color: var(--color-ink-soft);
     margin-bottom: 0.15rem;
   }
 
@@ -175,7 +175,7 @@ const online = booking === 'online';
     padding: 0.55rem 0.75rem;
     margin-inline: -0.75rem;
     border-radius: 999px;
-    color: var(--color-bark);
+    color: var(--color-ink);
     text-decoration: none;
     transition:
       background-color 0.35s ease,
@@ -188,7 +188,7 @@ const online = booking === 'online';
   .service__dots {
     flex: 1;
     min-width: 1rem;
-    border-bottom: 1.5px dotted color-mix(in srgb, var(--color-bark) 35%, transparent);
+    border-bottom: 1.5px dotted color-mix(in srgb, var(--color-ink) 35%, transparent);
     transform: translateY(-0.3em);
   }
   .service__amount {
@@ -203,7 +203,7 @@ const online = booking === 'online';
     margin-left: 0.4rem;
     font-weight: 600;
     font-size: 0.95rem;
-    color: var(--color-sienna-deep);
+    color: var(--color-rosewood-deep);
     transition: color 0.35s ease;
   }
   .service__book :global(.icon) {
@@ -234,7 +234,7 @@ const online = booking === 'online';
     align-items: center;
     gap: 0.5rem;
     font-weight: 600;
-    color: var(--color-sienna-deep);
+    color: var(--color-rosewood-deep);
     text-decoration: none;
     min-height: 2.75rem;
   }

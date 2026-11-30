@@ -19,7 +19,7 @@ html {
 body {
   margin: 0;
   background: var(--color-paper);
-  color: var(--color-bark);
+  color: var(--color-ink);
   font-family: var(--font-body);
   font-size: 1.125rem;
   line-height: 1.7;
@@ -36,7 +36,7 @@ body::after {
   pointer-events: none;
   opacity: 0.32;
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 img,
@@ -79,7 +79,7 @@ p {
 
 /* Words wrapped in *stars* in the content files */
 .accent {
-  color: var(--color-sienna);
+  color: var(--color-rosewood);
   font-style: italic;
   font-variation-settings: 'SOFT' 100, 'WONK' 1;
 }
@@ -104,7 +104,7 @@ p {
 
 .lede {
   font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
-  color: var(--color-dirt);
+  color: var(--color-ink-soft);
   max-width: 38ch;
 }
 
@@ -119,11 +119,11 @@ p {
   font-size: 4.2em;
   line-height: 0.8;
   margin: 0.08em 0.12em 0 0;
-  color: var(--color-sienna);
+  color: var(--color-rosewood);
 }
 
 a {
-  color: var(--color-sienna);
+  color: var(--color-rosewood);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -132,14 +132,14 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-sienna);
+  outline: 3px solid var(--color-rosewood);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 ::selection {
   background: var(--color-rose);
-  color: var(--color-bark);
+  color: var(--color-ink);
 }
 
 /* ── Layout ───────────────────────────────────────────────────────────── */
@@ -154,7 +154,7 @@ a:hover {
   position: relative;
 }
 
-/* Tinted bands (e.g. "Care shaped around you"). A translucent apricot-rose
+/* Tinted bands (e.g. "Care shaped around you"). A translucent petal-pink
    layer over the background photo, with a stepped adobe roofline on top and a
    soft wave below. The edges are cut from the same layer as the band, so
    there are never seams or hard lines where they meet. */
@@ -163,15 +163,15 @@ a:hover {
   position: relative;
   isolation: isolate;
   margin-block: var(--edge);
-  /* regular sienna is under 4.5:1 here, so use the measured darker shade */
-  --color-sienna: #763819;
+  /* regular rosewood is under 4.5:1 here, so use the measured darker shade */
+  --color-rosewood: #8a3247;
 }
 .section--sand::before {
   content: '';
   position: absolute;
   inset: calc(var(--edge) * -1) 0;
   z-index: -1;
-  background: color-mix(in srgb, var(--color-sandstone) 60%, transparent);
+  background: color-mix(in srgb, var(--color-petal) 55%, transparent);
   --band-mask:
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'><path d='M0 56h180q10 0 10-10V34q0-10 10-10h130q10 0 10 10v10q0 10 10 10h170q10 0 10-10V16q0-10 10-10h160q10 0 10 10v14q0 10 10 10h180q10 0 10-10v-6q0-10 10-10h140q10 0 10 10v22q0 10 10 10h160q10 0 10-10V32q0-10 10-10h180V80H0Z'/></svg>") top / 100% var(--edge) no-repeat,
     linear-gradient(#000, #000) center / 100% calc(100% - 2 * var(--edge) + 2px) no-repeat,
@@ -184,9 +184,9 @@ a:hover {
    text colors are a shade darker than the theme's to keep at least 4.5:1
    contrast over the darkest washed spot of any photo. */
 .has-page-backdrop {
-  --color-dirt: #57402f;
+  --color-ink-soft: #5a3744;
   --color-sage-deep: #46523a;
-  --color-sienna: #763819;
+  --color-rosewood: #8a3247;
 }
 
 .section-head {
@@ -209,7 +209,7 @@ a:hover {
 /* ── Buttons ──────────────────────────────────────────────────────────── */
 
 .button {
-  --bg: var(--color-sienna-deep);
+  --bg: var(--color-rosewood-deep);
   --fg: var(--color-paper-light);
   display: inline-flex;
   align-items: center;
@@ -259,15 +259,15 @@ a:hover {
 
 .button--ghost {
   --bg: transparent;
-  --fg: var(--color-bark);
-  border-color: var(--color-bark);
+  --fg: var(--color-ink);
+  border-color: var(--color-ink);
 }
 .button--ghost::before {
-  background: var(--color-bark);
+  background: var(--color-ink);
 }
 .button--ghost:hover {
   color: var(--color-paper-light);
-  border-color: var(--color-bark);
+  border-color: var(--color-ink);
 }
 
 .button--light {

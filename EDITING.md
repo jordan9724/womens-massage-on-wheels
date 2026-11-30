@@ -209,9 +209,10 @@ Messages will arrive in the email used for Formspree.
 
 ### Change a color
 
-Open `src/styles/theme.css`. The colors are named after the desert palette
-(sandstone, sienna, dusty rose, sage, dirt, twilight blue) and each has a note
-saying where it's used. Replace a code like `#a0522d` with a new one. If you change a **text** color,
+Open `src/styles/theme.css`. The colors are named after the "desert rose"
+palette (petal, rosewood, sunset, sage, twilight, and the three sky colors
+behind every page) and each has a note saying where it's used. Replace a code
+like `#a8475a` with a new one. If you change a **text** color,
 check it's still easy to read at https://webaim.org/resources/contrastchecker/.
 
 ---
