@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Wave from './Wave.astro';
-import { getSettings, telHref, url } from '../lib/content';
+import { getSettings, newTab, telHref, url } from '../lib/content';
 
 const s = await getSettings();
 const year = new Date().getFullYear();
@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
         <li><a href={url('/services/')}>Services &amp; pricing</a></li>
         <li><a href={url('/about/')}>About</a></li>
         <li><a href={url('/contact/')}>Contact</a></li>
-        <li><a href={s.bookingUrl}>Book online</a></li>
+        <li><a href={s.bookingUrl} {...newTab}>Book online<span class="sr-only"> (opens in a new tab)</span></a></li>
       </ul>
     </nav>
 

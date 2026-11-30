@@ -5,15 +5,23 @@ interface Props {
   words: string[];
 }
 const { words } = Astro.props;
+
+// The track holds two identical halves and slides left by exactly one half,
+// so the loop is seamless — but only if each half is wider than the screen.
+// Repeat the words until a half has at least 24 of them (~5000px), and set
+// the duration per word so the drift speed stays the same whatever the count.
+const repeats = words.length ? Math.ceil(24 / words.length) : 0;
+const half = Array.from({ length: repeats }, () => words).flat();
+const duration = half.length * 8; // seconds
 ---
 
 {
   words.length > 0 && (
     <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
+      <div class="marquee__track" style={`--duration:${duration}s`}>
         {[0, 1].map(() => (
           <ul class="marquee__group">
-            {words.map((word) => (
+            {half.map((word) => (
               <li>
                 {word}
                 <svg viewBox="0 0 20 20" class="marquee__leaf">
@@ -40,7 +48,7 @@ const { words } = Astro.props;
   .marquee__track {
     display: flex;
     width: max-content;
-    animation: scroll 50s linear infinite;
+    animation: scroll var(--duration, 190s) linear infinite;
   }
   .marquee:hover .marquee__track {
     animation-play-state: paused;

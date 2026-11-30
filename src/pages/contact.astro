@@ -2,16 +2,28 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Icon from '../components/Icon.astro';
-import { getPage, getSettings, smsHref, telHref } from '../lib/content';
+import { getPage, getSettings, newTab, smsHref, telHref } from '../lib/content';
 import type { ComponentProps } from 'astro/types';
 
-type Way = { icon: ComponentProps<typeof Icon>['name']; label: string; value: string; href: string };
+type Way = {
+  icon: ComponentProps<typeof Icon>['name'];
+  label: string;
+  value: string;
+  href: string;
+  newTab?: boolean;
+};
 
 const s = await getSettings();
 const { data: page } = await getPage('contactPage');
 
 const ways = ([
-  { icon: 'calendar', label: 'Book online', value: 'Pick a time that suits you', href: s.bookingUrl },
+  {
+    icon: 'calendar',
+    label: 'Book online',
+    value: 'Pick a time that suits you',
+    href: s.bookingUrl,
+    newTab: true,
+  },
   { icon: 'phone', label: 'Call', value: s.phone, href: telHref(s.phone) },
   { icon: 'message', label: 'Text', value: s.phone, href: smsHref(s.phone) },
   { icon: 'mail', label: 'Email', value: s.email, href: `mailto:${s.email}` },
@@ -28,12 +40,13 @@ const ways = ([
       {
         ways.map((way, i) => (
           <li data-reveal style={`--delay:${(i % 3) * 100}`}>
-            <a class="way" href={way.href}>
+            <a class="way" href={way.href} {...(way.newTab ? newTab : {})}>
               <span class="way__icon">
                 <Icon name={way.icon} />
               </span>
               <span class="way__label">{way.label}</span>
               <span class="way__value">{way.value}</span>
+              {way.newTab && <span class="sr-only"> (opens in a new tab)</span>}
               <Icon name="arrow" class="way__arrow" />
             </a>
           </li>

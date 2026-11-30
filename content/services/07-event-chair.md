@@ -1,9 +1,10 @@
 ---
 name: Event Chair Massage
-price: "$135"
-duration: 60 minutes
 category: on-site
 booking: contact
 featured: false
+options:
+  - length: 1 hour
+    price: "$135"
 ---
 Enhance the gathering with relaxation. Chair massage for parties, showers, retreats and celebrations of all kinds.

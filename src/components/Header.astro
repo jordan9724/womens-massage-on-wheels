@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { getSettings, url } from '../lib/content';
+import { getSettings, newTab, url } from '../lib/content';
 
 const settings = await getSettings();
 
@@ -49,7 +49,9 @@ const isCurrent = (href: string) => current.replace(/\/?$/, '/') === href;
           ))
         }
       </ul>
-      <a class="button site-nav__book" href={settings.bookingUrl}>Book a session</a>
+      <a class="button site-nav__book" href={settings.bookingUrl} {...newTab}>
+        Book a session<span class="sr-only"> (opens in a new tab)</span>
+      </a>
     </nav>
   </div>
 </header>

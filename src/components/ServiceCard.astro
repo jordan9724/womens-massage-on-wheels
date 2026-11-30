@@ -1,7 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
-import { url } from '../lib/content';
+import { newTab, url } from '../lib/content';
 
 interface Props {
   service: CollectionEntry<'services'>;
@@ -11,38 +11,61 @@ interface Props {
 }
 
 const { service, bookingUrl, index = 0, headingLevel: Heading = 'h3' } = Astro.props;
-const { name, price, duration, booking, note } = service.data;
+const { name, booking, note, options } = service.data;
 const { Content } = await render(service);
 const shape = index % 3;
+const [first] = options;
+const online = booking === 'online';
 ---
 
 <article class:list={['service', `service--shape-${shape}`]} data-reveal style={`--delay:${(index % 3) * 120}`}>
   <div class="service__stamp" aria-hidden="true">
-    <span class="service__price">{price}</span>
-    <span class="service__duration">{duration}</span>
+    {options.length > 1 && <span class="service__from">from</span>}
+    <span class="service__price">{first.price}</span>
+    {options.length === 1 && <span class="service__duration">{first.length}</span>}
   </div>
 
   <Heading class="service__name">{name}</Heading>
-  <p class="sr-only">{price} for {duration}.</p>
 
   <div class="service__body"><Content /></div>
   {note && <p class="service__note">{note}</p>}
 
-  <div class="service__action">
+  <ul class="service__options" aria-label={`${name} options`}>
     {
-      booking === 'online' ? (
-        <a class="service__link" href={bookingUrl}>
-          Book online<span class="sr-only">: {name}</span>
-          <Icon name="arrow" />
-        </a>
-      ) : (
+      options.map((option) => (
+        <li>
+          {online ? (
+            <a class="service__option" href={option.link || bookingUrl} {...newTab}>
+              <span class="service__length">{option.length}</span>
+              <span class="service__dots" aria-hidden="true" />
+              <span class="service__amount">{option.price}</span>
+              <span class="service__book">
+                Book<span class="sr-only"> {name}, {option.length} (opens in a new tab)</span>
+                <Icon name="arrow" />
+              </span>
+            </a>
+          ) : (
+            <div class="service__option">
+              <span class="service__length">{option.length}</span>
+              <span class="service__dots" aria-hidden="true" />
+              <span class="service__amount">{option.price}</span>
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    !online && (
+      <div class="service__action">
         <a class="service__link" href={url('/contact/')}>
           Contact to book<span class="sr-only">: {name}</span>
           <Icon name="arrow" />
         </a>
-      )
-    }
-  </div>
+      </div>
+    )
+  }
 </article>
 
 <style>
@@ -127,9 +150,84 @@ const shape = index % 3;
     font-size: 0.95rem;
     font-style: italic;
   }
+  .service__from {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-bark-soft);
+    margin-bottom: 0.15rem;
+  }
+
+  /* Price list: one row per length, like a handwritten menu */
+  .service__options {
+    list-style: none;
+    margin: auto 0 0;
+    padding: 1.5rem 0 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+  .service__option {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    margin-inline: -0.75rem;
+    border-radius: 999px;
+    color: var(--color-bark);
+    text-decoration: none;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
+  }
+  .service__length {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .service__dots {
+    flex: 1;
+    min-width: 1rem;
+    border-bottom: 1.5px dotted color-mix(in srgb, var(--color-bark) 35%, transparent);
+    transform: translateY(-0.3em);
+  }
+  .service__amount {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+  .service__book {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: 0.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-clay-deep);
+    transition: color 0.35s ease;
+  }
+  .service__book :global(.icon) {
+    width: 1.1rem;
+    height: 1.1rem;
+    align-self: center;
+    transition: transform 0.35s ease;
+  }
+  a.service__option:hover {
+    background: var(--color-moss);
+    color: var(--color-paper-light);
+  }
+  a.service__option:hover .service__dots {
+    border-color: color-mix(in srgb, var(--color-paper-light) 50%, transparent);
+  }
+  a.service__option:hover .service__book {
+    color: var(--color-paper-light);
+  }
+  a.service__option:hover .service__book :global(.icon) {
+    transform: translateX(3px);
+  }
+
   .service__action {
-    margin-top: auto;
-    padding-top: 1.5rem;
+    padding-top: 0.75rem;
   }
   .service__link {
     display: inline-flex;

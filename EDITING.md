@@ -68,7 +68,45 @@ between paragraphs.
 
 ### Change a price
 
-Open the service in `content/services/` and change the `price:` line.
+Open the service in `content/services/` and change the `price:` line under
+the length you want (each service lists its lengths under `options:`).
+
+> Prices on the website don't update Square, and Square doesn't update the
+> website. When you change a price, change it in both places.
+
+### Add a length to a service (e.g. a 90-minute option)
+
+1. In Square, create the new length for the service and copy its link (see
+   **Getting a service's Square link** below).
+2. In the service's file, copy an existing option (all three lines: the one
+   starting with `-` and the two under it), paste it below the others, and
+   change the details:
+
+   ```yaml
+   options:
+     - length: 1 hour
+       price: "$100"
+       link: https://book.squareup.com/appointments/…/services/ACEOMH6M6XGNMSI62YGEREPZ
+     - length: 90 minutes
+       price: "$150"
+       link: https://book.squareup.com/appointments/…/services/PASTE-NEW-ID-HERE
+   ```
+
+   Keep the spacing exactly as shown. `- length` starts two spaces in, and
+   `price` and `link` start four spaces in. The first option's price is the
+   one shown in the round stamp, so list the shortest length first.
+
+### Getting a service's Square link
+
+Each "Book" row on the website opens that exact service in Square, so the
+visitor only has to tap **Add** and pick a time. To get the link:
+
+1. Open the booking page: https://square.site/book/LH99AP9P34NP7/womens-massage-on-wheels
+2. Click the service and length you want.
+3. Copy the address from your browser's address bar. It ends in
+   `/services/` followed by a long code. Paste that as the option's `link:`.
+
+If you leave `link:` out, that row opens the general booking page instead.
 
 ### Add a new service
 
@@ -80,11 +118,13 @@ Open the service in `content/services/` and change the `price:` line.
    ```markdown
    ---
    name: Hot Stone Massage
-   price: "$130"
-   duration: 75 minutes
    category: for-you
    booking: online
    featured: false
+   options:
+     - length: 1 hour
+       price: "$130"
+       link: https://book.squareup.com/appointments/…/services/PASTE-ID-HERE
    ---
    A short, friendly description of the service goes here.
    ```
@@ -92,9 +132,11 @@ Open the service in `content/services/` and change the `price:` line.
    - `category` — which group it appears under on the Services page:
      `for-you`, `on-site`, or `little-ones` (these are set in
      `content/pages/services.md`).
-   - `booking` — `online` shows a "Book online" button; `contact` shows
-     "Contact to book" instead.
+   - `booking` — `online` makes each length a "Book" link to Square;
+     `contact` lists the prices without links and shows a "Contact to book"
+     button instead.
    - `featured` — `true` also shows it on the Home page.
+   - `options` — one entry per length (see above).
    - Optional extra line: `note: A consent form is required.` shows a small
      highlighted note on the card.
 

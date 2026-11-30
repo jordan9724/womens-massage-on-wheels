@@ -7,7 +7,7 @@ import ServiceCard from '../components/ServiceCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
-import { accent, getPage, getServices, getSettings, url } from '../lib/content';
+import { accent, getPage, getServices, getSettings, newTab, url } from '../lib/content';
 
 const settings = await getSettings();
 const { data: page } = await getPage('homePage');
@@ -24,8 +24,8 @@ const about = await getPage('aboutPage');
       <h1 set:html={accent(page.hero.heading)} />
       <p class="lede">{page.hero.text}</p>
       <div class="button-row">
-        <a class="button" href={settings.bookingUrl}>
-          <Icon name="calendar" /> Book an appointment
+        <a class="button" href={settings.bookingUrl} {...newTab}>
+          <Icon name="calendar" /> Book an appointment<span class="sr-only"> (opens in a new tab)</span>
         </a>
         <a class="button button--ghost" href={url('/services/')}>
           Explore services <Icon name="arrow" />

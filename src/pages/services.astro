@@ -4,7 +4,7 @@ import PageIntro from '../components/PageIntro.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import { getPage, getServices, getSettings, url } from '../lib/content';
+import { getPage, getServices, getSettings, newTab, url } from '../lib/content';
 
 const settings = await getSettings();
 const { data: page } = await getPage('servicesPage');
@@ -24,7 +24,9 @@ if (others.length) groups.push({ id: 'more', title: 'More services', text: '', s
 <BaseLayout title={page.title}>
   <PageIntro eyebrow="Services" heading={page.heading} intro={page.intro}>
     <div class="button-row">
-      <a class="button" href={settings.bookingUrl}><Icon name="calendar" /> Book online</a>
+      <a class="button" href={settings.bookingUrl} {...newTab}>
+        <Icon name="calendar" /> Book online<span class="sr-only"> (opens in a new tab)</span>
+      </a>
       <a class="button button--ghost" href={url('/contact/')}>Ask about a custom plan</a>
     </div>
   </PageIntro>

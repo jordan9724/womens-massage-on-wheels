@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { accent, getSettings, url } from '../lib/content';
+import { accent, getSettings, newTab, url } from '../lib/content';
 
 interface Props {
   heading: string;
@@ -19,8 +19,8 @@ const s = await getSettings();
       <h2 id="cta-heading" set:html={accent(heading)} />
       <p>{text}</p>
       <div class="button-row">
-        <a class="button button--light" href={s.bookingUrl}>
-          <Icon name="calendar" /> Book online
+        <a class="button button--light" href={s.bookingUrl} {...newTab}>
+          <Icon name="calendar" /> Book online<span class="sr-only"> (opens in a new tab)</span>
         </a>
         <a class="button button--ghost cta__ghost" href={url('/contact/')}>Ask a question</a>
       </div>

@@ -31,10 +31,13 @@ const services = defineCollection({
   loader: glob({ pattern: '*.md', base: './content/services' }),
   schema: z.object({
     name: z.string(),
-    price: z.string(),
-    duration: z.string(),
     category: z.string(),
     booking: z.enum(['online', 'contact']).default('online'),
+    // Each length/price this service comes in. `link` is that option's page
+    // on Square; without one, the general booking page is used.
+    options: z
+      .array(z.object({ length: z.string(), price: z.string(), link: optionalUrl }))
+      .min(1, 'Add at least one option (length and price).'),
     featured: z.boolean().default(false),
     note: optionalText,
     hidden: z.boolean().default(false),
