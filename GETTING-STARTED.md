@@ -364,6 +364,12 @@ running the preview to publishing. Open it from the Claude icon in VS Code (or t
 - *"What's the difference between the home.md and services.md files?"*
 - *"Commit and push my changes."*
 
+Claude already knows this project's routines for the jobs that come up most:
+**previewing**, **publishing**, **undoing**, **prices & services**, and
+**photos**. You don't need to do anything to turn them on; just ask in your
+own words. If you like, you can also type a shortcut: `/preview`,
+`/publish`, `/undo`, `/services` or `/photos`.
+
 ### Modes: how much Claude asks first
 
 Claude has a few **modes** that control whether it checks with you before it
