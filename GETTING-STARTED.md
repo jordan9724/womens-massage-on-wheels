@@ -148,8 +148,8 @@ Type `Y` and press Enter if it asks. You can close that window afterwards.
 
 Claude Code is an AI assistant made by Anthropic that can read the project,
 explain it, and make changes when you ask in plain English, like
-*"add a 90-minute option to prenatal massage for $140."* You review and
-approve each change before it happens.
+*"add a 90-minute option to prenatal massage for $140."* You preview the
+result on your computer before anything goes live.
 
 **First, get a Claude plan.** Claude Code needs a paid plan. Go to
 https://claude.ai, make an account, and subscribe to **Pro** (or **Max** if you
@@ -324,7 +324,8 @@ The live site updates about 2 minutes later.
 ### Or ask Claude
 
 Tell Claude: *"commit and push my changes."* It will write the note for you
-and ask your permission before sending anything.
+and send them. In auto mode (the default) it won't stop to ask first, so check
+the preview before you ask it to publish. See [Modes](#modes-how-much-claude-asks-first).
 
 ### Make sure it worked
 
@@ -363,16 +364,31 @@ running the preview to publishing. Open it from the Claude icon in VS Code (or t
 - *"What's the difference between the home.md and services.md files?"*
 - *"Commit and push my changes."*
 
+### Modes: how much Claude asks first
+
+Claude has a few **modes** that control whether it checks with you before it
+does something. You can see the current mode next to the message box (in VS
+Code) or at the bottom of the screen (in the terminal). In the terminal, press
+`Shift + Tab` to switch between modes; in VS Code, click the mode name.
+
+| Mode | What it does | When to use it |
+| --- | --- | --- |
+| **Auto** (the default) | Claude goes ahead with ordinary work like editing files, running the preview and publishing, without stopping to ask each time. It still checks with you before anything risky or unusual. | Everyday changes. This is how most people use it. |
+| **Plan** | Claude looks around and writes up a plan of what it would change, but doesn't change anything until you approve the plan. | Bigger changes, or whenever you want to see the idea before anything happens. |
+| **Manual** | Claude asks your permission before every edit and every command. | When you want to watch each step, or when you're learning how it works. |
+
+Because auto mode doesn't stop to ask, **asking Claude to publish ("commit
+and push") puts your change on the live website about 2 minutes later.** Look
+at the preview first, and if you want to see exactly what changed before it
+goes out, ask *"show me what you changed"* or look in VS Code's **Source
+Control** panel (step 7) before you tell it to publish.
+
 ### Tips
 
 - **Talk to it like a helpful person, not a search engine.** Full sentences,
   with as much detail as you'd give someone doing the job for you. Mention
   the page and section you mean ("the pink box on the Home page that says
   Meet Ciara").
-- **It asks before it acts.** Before editing a file or running a command,
-  Claude shows you what it wants to do and waits for you to approve. Read
-  these. If something looks wrong or you're unsure, say no and ask it to
-  explain.
 - **Always check the preview.** Claude is very capable but can make mistakes.
   Look at the change in your browser (`npm start`) before you publish.
 - **Ask it to explain.** "What did you just change?" or "Explain that like I've
