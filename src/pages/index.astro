@@ -7,6 +7,7 @@ import ServiceCard from '../components/ServiceCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
+import SoftBackdrop from '../components/SoftBackdrop.astro';
 import { accent, getPage, getServices, getSettings, newTab, url } from '../lib/content';
 
 const settings = await getSettings();
@@ -16,32 +17,39 @@ const featured = services.filter((s) => s.data.featured);
 const about = await getPage('aboutPage');
 ---
 
-<BaseLayout title={page.title}>
+<BaseLayout title={page.title} background={page.pageBackground}>
   <!-- Opening -->
-  <section class="hero container">
-    <div class="hero__text">
-      <p class="eyebrow">{page.hero.eyebrow}</p>
-      <h1 set:html={accent(page.hero.heading)} />
-      <p class="lede">{page.hero.text}</p>
-      <div class="button-row">
-        <a class="button" href={settings.bookingUrl} {...newTab}>
-          <Icon name="calendar" /> Book an appointment<span class="sr-only"> (opens in a new tab)</span>
-        </a>
-        <a class="button button--ghost" href={url('/services/')}>
-          Explore services <Icon name="arrow" />
-        </a>
+  <section>
+    <div class="hero container">
+      <div class="hero__text">
+        <p class="eyebrow">{page.hero.eyebrow}</p>
+        <h1 set:html={accent(page.hero.heading)} />
+        <p class="lede">{page.hero.text}</p>
+        <div class="button-row">
+          <a class="button" href={settings.bookingUrl} {...newTab}>
+            <Icon name="calendar" /> Book an appointment<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a class="button button--ghost" href={url('/services/')}>
+            Explore services <Icon name="arrow" />
+          </a>
+        </div>
+        <p class="hero__sign">
+          — {settings.therapistName}{settings.credentials && `, ${settings.credentials}`}
+        </p>
       </div>
-      <p class="hero__sign">
-        — {settings.therapistName}{settings.credentials && `, ${settings.credentials}`}
-      </p>
+      <HeroArt
+        image={page.hero.image ? url(page.hero.image) : undefined}
+        portrait={settings.logoPortrait ? url(settings.logoPortrait) : undefined}
+        ringText={`${settings.businessName} · ${settings.therapistName} · `}
+      />
     </div>
-    <HeroArt />
   </section>
 
   <Marquee words={page.marquee} />
 
   <!-- Where -->
-  <section class="section places" aria-labelledby="places-heading">
+  <section class="section places backdrop-host" aria-labelledby="places-heading">
+    <SoftBackdrop src={page.places.background} />
     <div class="container">
       <div class="section-head" data-reveal>
         <h2 id="places-heading" set:html={accent(page.places.heading)} />
@@ -69,8 +77,9 @@ const about = await getPage('aboutPage');
   <!-- Featured services -->
   {
     featured.length > 0 && (
-      <section class="section section--sand" aria-labelledby="services-heading">
-        <Wave color="var(--color-sand)" />
+      <section class="section section--sand backdrop-host" aria-labelledby="services-heading">
+        <SoftBackdrop src={page.services.background} tone="sandstone" />
+        <Wave color="var(--color-sandstone)" variant={3} />
         <div class="container">
           <div class="section-head section-head--split" data-reveal>
             <h2 id="services-heading" set:html={accent(page.services.heading)} />
@@ -96,7 +105,11 @@ const about = await getPage('aboutPage');
   <section class="section meet" aria-labelledby="meet-heading">
     <div class="container meet__grid">
       <div class="meet__art" data-reveal>
-        <ArchScene src={about.data.photo ? url(about.data.photo) : undefined} alt={about.data.photoAlt} />
+        <ArchScene
+          src={about.data.photo ? url(about.data.photo) : undefined}
+          alt={about.data.photoAlt}
+          logo={settings.logo ? url(settings.logo) : undefined}
+        />
       </div>
       <div class="meet__text" data-reveal style="--delay:150">
         <h2 id="meet-heading" set:html={accent(page.about.heading)} />
@@ -115,7 +128,7 @@ const about = await getPage('aboutPage');
     </div>
   </section>
 
-  <CtaBand heading={page.cta.heading} text={page.cta.text} />
+  <CtaBand heading={page.cta.heading} text={page.cta.text} image={page.cta.image} />
 </BaseLayout>
 
 <style>
@@ -157,7 +170,7 @@ const about = await getPage('aboutPage');
     font-family: var(--font-display);
     font-style: italic;
     font-size: 1.25rem;
-    color: var(--color-bark-soft);
+    color: var(--color-dirt);
   }
   @keyframes rise-in {
     from {
@@ -188,7 +201,7 @@ const about = await getPage('aboutPage');
     font-family: var(--font-display);
     font-style: italic;
     font-size: 1rem;
-    color: var(--color-bark-soft);
+    color: var(--color-dirt);
   }
   .place__icon {
     display: inline-grid;
@@ -197,8 +210,8 @@ const about = await getPage('aboutPage');
     height: 4rem;
     margin-bottom: 1.25rem;
     border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
-    background: var(--color-sand);
-    color: var(--color-moss);
+    background: var(--color-sandstone);
+    color: var(--color-sage-deep);
     transition:
       border-radius 0.8s ease,
       background-color 0.4s ease,
@@ -211,7 +224,7 @@ const about = await getPage('aboutPage');
   }
   .place:hover .place__icon {
     border-radius: 58% 42% 56% 44% / 44% 58% 42% 56%;
-    background: var(--color-moss);
+    background: var(--color-sage-deep);
     color: var(--color-paper-light);
     transform: rotate(-8deg) scale(1.05);
   }
@@ -221,11 +234,11 @@ const about = await getPage('aboutPage');
   .place__sub {
     font-family: var(--font-display);
     font-style: italic;
-    color: var(--color-clay);
+    color: var(--color-sienna);
     margin-bottom: 0.75rem;
   }
   .place p:last-child {
-    color: var(--color-bark-soft);
+    color: var(--color-dirt);
     font-size: 1.05rem;
   }
 
@@ -285,7 +298,7 @@ const about = await getPage('aboutPage');
     width: 3.5rem;
     margin-bottom: 0.75rem;
     fill: none;
-    stroke: var(--color-clay);
+    stroke: var(--color-sienna);
     stroke-width: 2.5;
     stroke-linecap: round;
   }
@@ -299,7 +312,7 @@ const about = await getPage('aboutPage');
     color: var(--color-bark);
   }
   .meet__text > p:not(blockquote p) {
-    color: var(--color-bark-soft);
+    color: var(--color-dirt);
     max-width: 52ch;
     margin-bottom: 1.75rem;
   }

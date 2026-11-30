@@ -20,7 +20,13 @@ const isCurrent = (href: string) => current.replace(/\/?$/, '/') === href;
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="brand" href={url('/')}>
-      <Logo class="brand__mark" />
+      {
+        settings.logoPortrait ? (
+          <img class="brand__cameo" src={url(settings.logoPortrait)} alt="" width="56" height="56" />
+        ) : (
+          <Logo class="brand__mark" />
+        )
+      }
       <span class="brand__name">
         <span class="brand__line">Women's Massage</span>
         <span class="brand__line brand__line--small">on <em>Wheels</em></span>
@@ -120,6 +126,20 @@ const isCurrent = (href: string) => current.replace(/\/?$/, '/') === href;
     height: 2.75rem;
     flex: none;
   }
+  /* Her logo portrait as a small cameo, ringed like a pressed seal */
+  .brand__cameo {
+    width: 3.25rem;
+    height: 3.25rem;
+    flex: none;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 2px var(--color-paper),
+      0 0 0 3.5px var(--color-sienna);
+    transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .brand:hover .brand__cameo {
+    transform: rotate(-8deg) scale(1.05);
+  }
   .brand__name {
     display: grid;
     font-family: var(--font-display);
@@ -135,7 +155,7 @@ const isCurrent = (href: string) => current.replace(/\/?$/, '/') === href;
     margin-top: 0.15rem;
   }
   .brand em {
-    color: var(--color-clay);
+    color: var(--color-sienna);
     font-variation-settings: 'SOFT' 100, 'WONK' 1;
   }
 
@@ -165,7 +185,7 @@ const isCurrent = (href: string) => current.replace(/\/?$/, '/') === href;
   }
   .squiggle path {
     fill: none;
-    stroke: var(--color-clay);
+    stroke: var(--color-sienna);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-dasharray: 1;

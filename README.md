@@ -37,7 +37,7 @@ src/
   lib/content.ts           content loaders + helpers (base-aware url(), *accent*)
   layouts/BaseLayout.astro html shell, meta tags, scroll-reveal script
   components/              header, footer, cards, CTA, waves, marquee
-  components/art/          hand-built SVG illustrations (hero cairn, arch, gazebo)
+  components/art/          hero composition, arch frames, gazebo illustration
   pages/                   routes: /, /services, /about, /contact, 404
   styles/theme.css         color & font tokens
   styles/global.css        base type, buttons, reveal/draw animations
@@ -45,11 +45,22 @@ src/
 
 ## Design notes
 
-- **Palette:** unbleached paper, terracotta clay, moss, sage, ochre and bark.
-  Text/background pairs meet WCAG AA contrast.
+- **Palette:** desert — sandstone, sienna, dusty rose, sage, dirt and twilight
+  blue (tokens in `src/styles/theme.css`). Text/background pairs meet WCAG AA.
+- **Imagery:** Ciara's logo (portrait medallion, footer, share image), adobe
+  arch frames, soft-focus floral backgrounds and a desert-twilight booking band.
+  All photos are CC0 — see `IMAGE-CREDITS.md`.
+- **Background photos & contrast:** each page can set a fixed full-page photo
+  (`pageBackground`), and sections can layer their own. `SoftBackdrop.astro`
+  blurs the photo under a wash that's 90% across the 74rem text column and 70%
+  in the outer margins (no text there), and `.backdrop-host` darkens the secondary text colors so every
+  text color stays ≥ 4.5:1 over the darkest washed pixel of every current photo
+  (measured). Photos are removed under `prefers-contrast: more` and
+  `forced-colors`. Re-measure if you add a much darker photo.
 - **Type:** Fraunces (variable — uses the `SOFT` and `WONK` axes for the
   italic accents) with Figtree for body text. Self-hosted via Fontsource.
-- **Motion:** morphing blobs, stones that settle and breathe, line drawings that
+- **Motion:** morphing blobs, slow photo drift, a turning text ring, per-page line
+  art beside titles (`IntroMotif.astro`: sways/glows, never spins), line drawings that
   sketch in on scroll (`.draw` + `pathLength="1"`), a word marquee, and
   cross-page view transitions. Everything respects `prefers-reduced-motion`,
   and scroll reveals only hide content once JS has loaded.

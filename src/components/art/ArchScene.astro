@@ -1,29 +1,35 @@
 ---
-// An arch-shaped window onto rolling hills. Used where a photo could go.
-// Pass `src` to show a photo inside the arch instead of the illustration.
+// An adobe arch window. Shows, in order of preference: a photo (`src`), the
+// logo (`logo`), or an illustrated desert scene.
 interface Props {
   src?: string;
   alt?: string;
+  logo?: string;
   class?: string;
 }
-const { src, alt = '', class: className } = Astro.props;
+const { src, alt = '', logo, class: className } = Astro.props;
 ---
 
 <figure class:list={['arch', className]}>
   {
     src ? (
       <img class="arch__photo" src={src} alt={alt} loading="lazy" decoding="async" />
+    ) : logo ? (
+      <div class="arch__logo">
+        <img class="arch__logo-bg" src={logo} alt="" loading="lazy" decoding="async" />
+        <img class="arch__logo-img" src={logo} alt={alt} loading="lazy" decoding="async" />
+      </div>
     ) : (
       <svg class="arch__scene" viewBox="0 0 300 400" aria-hidden="true" focusable="false">
-        <rect width="300" height="400" fill="var(--color-blush)" opacity=".55" />
+        <rect width="300" height="400" fill="var(--color-rose)" opacity=".55" />
         <circle class="arch__sun" cx="190" cy="150" r="46" fill="var(--color-paper-light)" />
         <g class="arch__birds" fill="none" stroke="var(--color-bark)" stroke-width="1.6" stroke-linecap="round">
           <path d="M70 110q6-6 12 0 6-6 12 0" />
           <path d="M98 92q4-4 8 0 4-4 8 0" />
         </g>
-        <path class="arch__hill arch__hill--1" d="M0 250c50-30 110-40 170-20s100 10 130-6V400H0Z" fill="var(--color-ochre)" />
+        <path class="arch__hill arch__hill--1" d="M0 250c50-30 110-40 170-20s100 10 130-6V400H0Z" fill="var(--color-sandstone-deep)" />
         <path class="arch__hill arch__hill--2" d="M0 300c60-34 120-30 170-12s90 16 130-4V400H0Z" fill="var(--color-sage)" />
-        <path class="arch__hill arch__hill--3" d="M0 340c50-14 110-24 170-10s100 10 130 0V400H0Z" fill="var(--color-moss)" />
+        <path class="arch__hill arch__hill--3" d="M0 340c50-14 110-24 170-10s100 10 130 0V400H0Z" fill="var(--color-sage-deep)" />
         <path d="M60 340c0-20 0-40-2-56M58 296c-8-6-12-14-12-22 8 4 12 12 12 22ZM58 306c8-6 14-8 22-8-4 8-12 10-22 8Z" fill="none" stroke="var(--color-paper-light)" stroke-width="1.8" stroke-linecap="round" />
       </svg>
     )
@@ -38,7 +44,7 @@ const { src, alt = '', class: className } = Astro.props;
     aspect-ratio: 3 / 4;
     border-radius: 999px 999px 1.5rem 1.5rem;
     overflow: hidden;
-    background: var(--color-sand);
+    background: var(--color-sandstone);
     box-shadow:
       0 0 0 0.6rem var(--color-paper),
       0 0 0 calc(0.6rem + 1.5px) var(--color-bark);
@@ -48,6 +54,37 @@ const { src, alt = '', class: className } = Astro.props;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  /* Logo: shown whole, over a blurred copy of itself that fills the arch */
+  .arch__logo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+  .arch__logo-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(28px) saturate(1.1);
+    transform: scale(1.3);
+  }
+  .arch__logo-img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    margin-top: 12%;
+    /* feather the top and bottom edges into the blurred backdrop */
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+    animation: logo-float 9s ease-in-out infinite alternate;
+  }
+  @keyframes logo-float {
+    to {
+      transform: translateY(-8px);
+    }
   }
   .arch__sun {
     animation: rise 10s ease-in-out infinite alternate;

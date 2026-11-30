@@ -17,7 +17,8 @@ on its own within about 2 minutes.
 | Text on the Services page / its groups    | `content/pages/services.md`          |
 | Ciara's story / photo on the About page   | `content/pages/about.md`             |
 | Text on the Contact page                  | `content/pages/contact.md`           |
-| Photos                                    | `public/images/`                     |
+| Photos & logo (the picture files)         | `public/images/`                     |
+| Which photo goes where                    | the page's file in `content/pages/`  |
 | Colors                                    | `src/styles/theme.css`               |
 
 You shouldn't need to touch anything else.
@@ -159,6 +160,37 @@ Open the file, click the **⋯** menu (top right), and choose **Delete file**.
    ```
    The photo appears in the arch frame on the About and Home pages.
 
+### Change a photo
+
+Every photo on the site is set by one line in a content file:
+
+| Photo | File | Line |
+| --- | --- | --- |
+| Arch window at the top of the Home page | `content/pages/home.md` | `image:` under `hero:` |
+| Photo behind the whole page (stays put as you scroll) | that page's file in `content/pages/` | `pageBackground:` |
+| Soft background behind a Home section | `content/pages/home.md` | `background:` under `places:` or `services:` |
+| Background of the booking band (every page) | `content/pages/home.md` | `image:` under `cta:` |
+| Soft background behind each page title | `services.md`, `about.md`, `contact.md` | `headerImage:` |
+| Soft background behind a service group | `content/pages/services.md` | `background:` under that group |
+| Soft background behind "A practice under the trees" | `content/pages/about.md` | `background:` under `vision:` |
+| Logo | `content/settings.yaml` | `logo:` and `logoPortrait:` |
+
+To swap one:
+
+1. Upload the new picture to `public/images/` (**Add file → Upload files**).
+   Keep it under ~500 KB — https://squoosh.app can shrink it. Soft, blurry
+   flower photos work beautifully as backgrounds. The site blurs them and adds
+   a strong wash on top so the text always stays readable — you don't need to
+   lighten them yourself.
+2. Change the line to the new file name, e.g. `headerImage: "/images/my-flowers.jpg"`.
+3. Add a line to `IMAGE-CREDITS.md` saying where the photo came from.
+
+> **Only use photos you're allowed to use:** your own, or ones marked free for
+> commercial use (for example on unsplash.com, pexels.com, or public-domain
+> CC0 photos). Photos from Wix's library aren't allowed outside Wix.
+
+To hide a photo, set its line to `""`.
+
 ### Show the service area or hours
 
 Fill in `serviceArea:` or `hours:` in `content/settings.yaml`. They appear on
@@ -177,8 +209,9 @@ Messages will arrive in the email used for Formspree.
 
 ### Change a color
 
-Open `src/styles/theme.css`. Each color has a note saying where it's used.
-Replace a code like `#a9532f` with a new one. If you change a **text** color,
+Open `src/styles/theme.css`. The colors are named after the desert palette
+(sandstone, sienna, dusty rose, sage, dirt, twilight blue) and each has a note
+saying where it's used. Replace a code like `#a0522d` with a new one. If you change a **text** color,
 check it's still easy to read at https://webaim.org/resources/contrastchecker/.
 
 ---

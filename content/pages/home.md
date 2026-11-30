@@ -1,19 +1,26 @@
 ---
 # ── HOME PAGE ────────────────────────────────────────────────────────────
 # Wrap a word or two in *stars* to make them italic and colored.
+# Pictures live in the public/images folder; write them like "/images/name.webp".
+# "background:" lines set a soft, blurred photo behind that section ("" for none).
 
 title: "Mobile Massage for Women"          # shown in the browser tab
+
+# Soft photo that stays behind the whole page as you scroll ("" for none)
+pageBackground: "/images/hero-roses.webp"
 
 hero:
   eyebrow: "Mobile massage therapy"
   heading: "Massage therapy for women of *all stages* in life"
   text: "Customizable treatment, therapeutic and relaxation — brought to you, wherever you feel most at ease."
+  image: "/images/hero-roses.webp"          # shown in the arch window
 
 # Words that slowly drift across the page under the opening section
 marquee: ["Rest", "Release", "Restore", "Breathe", "Unwind", "Be tended to"]
 
 places:
   heading: "In home, offices, *outdoors*, events & more"
+  background: "/images/pink-cosmos.webp"
   items:
     - title: "At home"
       subtitle: "Private sanctuary ambience"
@@ -35,6 +42,7 @@ places:
 services:
   heading: "Care shaped *around you*"
   text: "Every session is customizable. Here are a few favorites — see the full menu for everything I offer."
+  background: "/images/sage-dried-flowers.webp"
 
 about:
   heading: "Meet *Ciara*"
@@ -44,4 +52,5 @@ about:
 cta:
   heading: "Ready to be *tended to*?"
   text: "Book online in a minute, or reach out with questions and I'll help you create a plan that fits."
+  image: "/images/desert-twilight.webp"     # background of the booking band on every page
 ---

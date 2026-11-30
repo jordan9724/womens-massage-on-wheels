@@ -1,61 +1,51 @@
 ---
-// Hero illustration: a balanced cairn of massage stones beneath a low sun,
-// with a sprig that sketches itself in. Purely decorative.
-const stones = [
-  { cx: 250, cy: 470, rx: 132, ry: 42, r: 0, fill: 'var(--color-bark-soft)' },
-  { cx: 242, cy: 404, rx: 104, ry: 34, r: -3, fill: 'var(--color-clay)' },
-  { cx: 256, cy: 349, rx: 80, ry: 28, r: 4, fill: 'var(--color-sage)' },
-  { cx: 247, cy: 303, rx: 57, ry: 22, r: -5, fill: 'var(--color-ochre)' },
-  { cx: 253, cy: 267, rx: 34, ry: 16, r: 3, fill: 'var(--color-moss)' },
-];
+// Hero composition: an adobe arch window filled with soft-focus flowers, her
+// logo portrait as a medallion ringed by slowly turning text, a low desert sun
+// and a sprig that sketches itself in. Purely decorative.
+interface Props {
+  image?: string;
+  portrait?: string;
+  ringText: string;
+}
+const { image, portrait, ringText } = Astro.props;
 ---
 
 <div class="hero-art" aria-hidden="true">
   <div class="hero-art__blob hero-art__blob--a"></div>
   <div class="hero-art__blob hero-art__blob--b"></div>
+  <div class="hero-art__sun"></div>
 
-  <svg class="hero-art__svg" viewBox="0 0 500 560" focusable="false">
-    <circle class="hero-art__sun" cx="335" cy="160" r="92" />
+  <div class="hero-art__arch">
+    {image && <img src={image} alt="" decoding="async" fetchpriority="high" />}
+  </div>
 
-    <g class="draw sprig" fill="none" stroke="var(--color-moss)" stroke-width="2.2" stroke-linecap="round">
-      <path style="--i:0" pathLength="1" d="M92 520c-6-70 4-150 40-250 14-38 30-66 46-86" />
-      <path style="--i:1" pathLength="1" d="M108 420c-28-6-48-24-56-52 30 0 50 18 56 52Z" />
-      <path style="--i:2" pathLength="1" d="M112 380c22-16 46-20 70-10-18 22-42 24-70 10Z" />
-      <path style="--i:3" pathLength="1" d="M124 320c-26-14-38-36-38-64 28 8 42 30 38 64Z" />
-      <path style="--i:4" pathLength="1" d="M136 288c20-20 42-28 68-24-14 26-38 32-68 24Z" />
-      <path style="--i:5" pathLength="1" d="M156 236c-18-20-22-44-14-70 24 16 30 40 14 70Z" />
-    </g>
-
-    <g class="cairn">
-      {
-        stones.map((s, i) => (
-          <g class="stone" style={`--i:${i}`}>
-            <ellipse
-              cx={s.cx}
-              cy={s.cy}
-              rx={s.rx}
-              ry={s.ry}
-              fill={s.fill}
-              transform={`rotate(${s.r} ${s.cx} ${s.cy})`}
-            />
-            <path
-              d={`M${s.cx - s.rx * 0.55} ${s.cy - s.ry * 0.35}q${s.rx * 0.3} -${s.ry * 0.45} ${s.rx * 0.7} -${s.ry * 0.4}`}
-              fill="none"
-              stroke="#fff"
-              stroke-opacity=".35"
-              stroke-width="3"
-              stroke-linecap="round"
-            />
-          </g>
-        ))
-      }
-    </g>
-
-    <g class="draw" fill="none" stroke="var(--color-bark)" stroke-width="2" stroke-linecap="round">
-      <path pathLength="1" d="M40 516c60-8 120-4 180 0s130 6 190-2 60-2 70 0" />
-      <path style="--i:2" pathLength="1" d="M300 538c30-3 60-2 90 1" opacity=".55" />
+  <svg class="hero-art__sprig draw" viewBox="0 0 160 360" focusable="false">
+    <g fill="none" stroke="var(--color-sage-deep)" stroke-width="2.2" stroke-linecap="round">
+      <path style="--i:0" pathLength="1" d="M40 356c-6-70 4-150 40-250 14-38 30-66 46-86" />
+      <path style="--i:1" pathLength="1" d="M56 256c-28-6-48-24-56-52 30 0 50 18 56 52Z" />
+      <path style="--i:2" pathLength="1" d="M60 216c22-16 46-20 70-10-18 22-42 24-70 10Z" />
+      <path style="--i:3" pathLength="1" d="M72 156c-26-14-38-36-38-64 28 8 42 30 38 64Z" />
+      <path style="--i:4" pathLength="1" d="M84 124c20-20 42-28 68-24-14 26-38 32-68 24Z" />
     </g>
   </svg>
+
+  {
+    portrait && (
+      <div class="hero-art__medallion">
+        <svg class="hero-art__ring" viewBox="0 0 200 200" focusable="false">
+          <defs>
+            <path id="hero-ring-path" d="M100 100m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0" />
+          </defs>
+          <text>
+            <textPath href="#hero-ring-path" textLength="538" lengthAdjust="spacing">
+              {ringText}
+            </textPath>
+          </text>
+        </svg>
+        <img class="hero-art__portrait" src={portrait} alt="" decoding="async" />
+      </div>
+    )
+  }
 </div>
 
 <style>
@@ -63,58 +53,105 @@ const stones = [
     position: relative;
     width: 100%;
     max-width: 34rem;
-    aspect-ratio: 500 / 560;
+    aspect-ratio: 500 / 580;
     margin-inline: auto;
   }
-  .hero-art__svg {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
 
-  /* Morphing earth-colored blobs behind the art */
+  /* Morphing desert-colored blobs behind the art */
   .hero-art__blob {
     position: absolute;
     border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
     animation: morph 18s ease-in-out infinite alternate;
   }
   .hero-art__blob--a {
-    inset: 8% 4% 12% 10%;
-    background: var(--color-sand);
+    inset: 10% 0 8% 18%;
+    background: color-mix(in srgb, var(--color-rose) 55%, transparent);
   }
   .hero-art__blob--b {
-    width: 34%;
+    width: 36%;
     aspect-ratio: 1;
-    left: -2%;
-    bottom: 6%;
-    background: color-mix(in srgb, var(--color-blush) 55%, transparent);
+    left: 0;
+    top: 12%;
+    background: color-mix(in srgb, var(--color-sage) 45%, transparent);
     animation-duration: 13s;
     animation-direction: alternate-reverse;
   }
-
   .hero-art__sun {
-    fill: var(--color-ochre);
-    opacity: 0.45;
-    transform-origin: 335px 160px;
+    position: absolute;
+    width: 30%;
+    aspect-ratio: 1;
+    right: 4%;
+    top: 0;
+    border-radius: 50%;
+    background: var(--color-sandstone-deep);
+    opacity: 0.6;
     animation: breathe 9s ease-in-out infinite;
   }
 
-  /* Stones settle onto the stack one by one, then breathe gently */
-  .stone {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation:
-      settle 1.1s cubic-bezier(0.3, 1.4, 0.5, 1) both,
-      stone-breathe 7s ease-in-out infinite;
-    animation-delay:
-      calc(var(--i) * 140ms + 200ms),
-      calc(var(--i) * 400ms + 1.6s);
+  /* Adobe arch window with the photo slowly drifting inside */
+  .hero-art__arch {
+    position: absolute;
+    left: 16%;
+    top: 5%;
+    width: 60%;
+    height: 82%;
+    border-radius: 999px 999px 1.25rem 1.25rem;
+    overflow: hidden;
+    background: var(--color-rose);
+    box-shadow:
+      0 0 0 0.55rem var(--color-paper),
+      0 0 0 calc(0.55rem + 1.5px) var(--color-bark);
+    animation: rise-in 1.2s cubic-bezier(0.2, 0.75, 0.2, 1) both 0.2s;
+  }
+  .hero-art__arch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: drift 24s ease-in-out infinite alternate;
   }
 
-  .sprig {
-    transform-origin: 92px 520px;
+  .hero-art__sprig {
+    position: absolute;
+    left: 0;
+    bottom: 4%;
+    width: 26%;
+    overflow: visible;
+    transform-origin: 25% 100%;
     animation: sway 8s ease-in-out infinite alternate;
+  }
+
+  /* Logo portrait medallion with turning text */
+  .hero-art__medallion {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 44%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-paper);
+    animation: rise-in 1.2s cubic-bezier(0.2, 0.75, 0.2, 1) both 0.6s;
+  }
+  .hero-art__ring {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    animation: spin 40s linear infinite;
+  }
+  .hero-art__ring text {
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    fill: var(--color-sienna-deep);
+  }
+  .hero-art__portrait {
+    position: absolute;
+    inset: 17%;
+    width: 66%;
+    height: 66%;
+    border-radius: 50%;
+    box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(59 42 34 / 0.55);
   }
 
   @keyframes morph {
@@ -133,18 +170,21 @@ const stones = [
   @keyframes breathe {
     50% {
       transform: scale(1.06);
-      opacity: 0.6;
+      opacity: 0.75;
     }
   }
-  @keyframes settle {
+  @keyframes drift {
+    from {
+      transform: scale(1.12) translate(-2%, 1%);
+    }
+    to {
+      transform: scale(1.02) translate(1%, -1%);
+    }
+  }
+  @keyframes rise-in {
     from {
       opacity: 0;
-      transform: translateY(-40px);
-    }
-  }
-  @keyframes stone-breathe {
-    50% {
-      transform: scaleY(0.97) scaleX(1.01);
+      transform: translateY(30px);
     }
   }
   @keyframes sway {
@@ -153,6 +193,11 @@ const stones = [
     }
     to {
       transform: rotate(2.5deg);
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
     }
   }
 </style>

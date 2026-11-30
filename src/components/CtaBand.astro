@@ -5,13 +5,21 @@ import { accent, getSettings, newTab, url } from '../lib/content';
 interface Props {
   heading: string;
   text: string;
+  image?: string;
 }
-const { heading, text } = Astro.props;
+const { heading, text, image } = Astro.props;
 const s = await getSettings();
 ---
 
 <section class="cta" aria-labelledby="cta-heading">
   <div class="container cta__inner">
+    {
+      image && (
+        <div class="cta__photo" aria-hidden="true">
+          <img src={url(image)} alt="" loading="lazy" decoding="async" />
+        </div>
+      )
+    }
     <svg class="cta__rings" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
       {[60, 100, 140, 180].map((r, i) => <circle cx="200" cy="200" r={r} style={`--i:${i}`} />)}
     </svg>
@@ -37,19 +45,60 @@ const s = await getSettings();
     position: relative;
     overflow: hidden;
     padding: clamp(3rem, 2rem + 5vw, 6rem) clamp(1.5rem, 1rem + 4vw, 5rem);
-    border-radius: 3rem 1.5rem 3rem 1.5rem;
-    background: var(--color-night);
-    color: var(--color-on-night);
+    /* Arched top, like a doorway in an adobe wall */
+    border-radius: 50% 50% 1.5rem 1.5rem / clamp(3rem, 2rem + 4vw, 7rem) clamp(3rem, 2rem + 4vw, 7rem) 1.5rem 1.5rem;
+    padding-top: clamp(4rem, 3rem + 5vw, 7.5rem);
+    background: var(--color-twilight);
+    color: var(--color-on-twilight);
+  }
+  /* Desert twilight photo under a twilight-blue wash (text side kept dark) */
+  .cta__photo {
+    position: absolute;
+    inset: 0;
+  }
+  .cta__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 75% 40%;
+    animation: cta-drift 30s ease-in-out infinite alternate;
+  }
+  .cta__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      95deg,
+      color-mix(in srgb, var(--color-twilight) 94%, transparent) 0%,
+      color-mix(in srgb, var(--color-twilight) 88%, transparent) 45%,
+      color-mix(in srgb, var(--color-twilight) 30%, transparent) 100%
+    );
+  }
+  @media (max-width: 48rem) {
+    .cta__photo::after {
+      background: color-mix(in srgb, var(--color-twilight) 86%, transparent);
+    }
+  }
+  @keyframes cta-drift {
+    from {
+      transform: scale(1.04);
+    }
+    to {
+      transform: scale(1.12) translateX(-1.5%);
+    }
+  }
+  .cta__photo ~ .cta__rings {
+    display: none;
   }
   .cta__content {
     position: relative;
     max-width: 36rem;
   }
   .cta h2 {
-    color: var(--color-on-night);
+    color: var(--color-on-twilight);
   }
   .cta h2 :global(.accent) {
-    color: var(--color-blush);
+    color: var(--color-rose-light);
   }
   .cta p {
     font-size: 1.2rem;
@@ -57,18 +106,18 @@ const s = await getSettings();
     opacity: 0.9;
   }
   .cta__ghost {
-    --fg: var(--color-on-night);
-    border-color: var(--color-on-night);
+    --fg: var(--color-on-twilight);
+    border-color: var(--color-on-twilight);
   }
   .cta__ghost::before {
-    background: var(--color-on-night);
+    background: var(--color-on-twilight);
   }
   .cta__ghost:hover {
-    color: var(--color-night);
-    border-color: var(--color-on-night);
+    color: var(--color-twilight);
+    border-color: var(--color-on-twilight);
   }
   .cta :global(:focus-visible) {
-    outline-color: var(--color-blush);
+    outline-color: var(--color-rose-light);
   }
 
   /* Ripples, like a stone dropped in still water */
@@ -79,7 +128,7 @@ const s = await getSettings();
     width: 30rem;
     translate: 0 -50%;
     fill: none;
-    stroke: var(--color-blush);
+    stroke: var(--color-rose);
     stroke-width: 1.2;
     opacity: 0.4;
   }

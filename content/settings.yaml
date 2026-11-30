@@ -11,6 +11,11 @@
 
 businessName: "Women's Massage on Wheels"
 therapistName: "Ciara Roth"
+
+# Logo pictures (in the public/images folder)
+logo: "/images/logo.jpg"                   # full square logo — footer, About page, link previews
+logoPortrait: "/images/logo-portrait.webp" # round portrait — header & home page
+
 credentials: "LMT"                 # shown after the name, e.g. "Ciara Roth, LMT"
 license: "CSL-0000619"             # massage license number (shown in the footer)
 

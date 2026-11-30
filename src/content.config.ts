@@ -7,12 +7,16 @@ import { z } from 'astro/zod';
 
 const optionalText = z.string().trim().optional().default('');
 const optionalUrl = z.union([z.literal(''), z.url()]).optional().default('');
+// A picture in public/images, written like "/images/roses.webp". Empty hides it.
+const image = optionalText;
 
 const settings = defineCollection({
   loader: glob({ pattern: 'settings.yaml', base: './content' }),
   schema: z.object({
     businessName: z.string(),
     therapistName: z.string(),
+    logo: image,
+    logoPortrait: image,
     credentials: optionalText,
     license: optionalText,
     description: z.string(),
@@ -48,38 +52,53 @@ const icon = z.enum(['home', 'office', 'leaf', 'gather']);
 
 const home = z.object({
   title: z.string(),
-  hero: z.object({ eyebrow: z.string(), heading: z.string(), text: z.string() }),
+  pageBackground: image,
+  hero: z.object({
+    eyebrow: z.string(),
+    heading: z.string(),
+    text: z.string(),
+    image,
+  }),
   marquee: z.array(z.string()).default([]),
   places: z.object({
     heading: z.string(),
+    background: image,
     items: z.array(
       z.object({ title: z.string(), subtitle: z.string(), text: z.string(), icon }),
     ),
   }),
-  services: z.object({ heading: z.string(), text: z.string() }),
+  services: z.object({ heading: z.string(), text: z.string(), background: image }),
   about: z.object({ heading: z.string(), quote: z.string(), text: z.string() }),
-  cta: z.object({ heading: z.string(), text: z.string() }),
+  cta: z.object({ heading: z.string(), text: z.string(), image }),
 });
 
 const servicesPage = z.object({
   title: z.string(),
+  pageBackground: image,
   heading: z.string(),
   intro: z.string(),
-  categories: z.array(z.object({ id: z.string(), title: z.string(), text: optionalText })),
+  headerImage: image,
+  categories: z.array(
+    z.object({ id: z.string(), title: z.string(), text: optionalText, background: image }),
+  ),
 });
 
 const about = z.object({
   title: z.string(),
+  pageBackground: image,
   heading: z.string(),
+  headerImage: image,
   photo: optionalText,
   photoAlt: optionalText,
-  vision: z.object({ heading: z.string(), text: z.string() }),
+  vision: z.object({ heading: z.string(), text: z.string(), background: image }),
 });
 
 const contact = z.object({
   title: z.string(),
+  pageBackground: image,
   heading: z.string(),
   intro: z.string(),
+  headerImage: image,
 });
 
 // One collection per page file, so an error names the exact page and field.

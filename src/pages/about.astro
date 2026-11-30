@@ -6,6 +6,7 @@ import ArchScene from '../components/art/ArchScene.astro';
 import GazeboScene from '../components/art/GazeboScene.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Wave from '../components/Wave.astro';
+import SoftBackdrop from '../components/SoftBackdrop.astro';
 import { accent, getPage, getSettings, url } from '../lib/content';
 
 const settings = await getSettings();
@@ -16,12 +17,16 @@ const { data: home } = await getPage('homePage');
 const visionParagraphs = page.vision.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 ---
 
-<BaseLayout title={page.title}>
-  <PageIntro eyebrow="About" heading={page.heading} />
+<BaseLayout title={page.title} background={page.pageBackground}>
+  <PageIntro eyebrow="About" heading={page.heading} image={page.headerImage} motif="saguaro" />
 
   <section class="container story">
     <div class="story__art" data-reveal>
-      <ArchScene src={page.photo ? url(page.photo) : undefined} alt={page.photoAlt} />
+      <ArchScene
+        src={page.photo ? url(page.photo) : undefined}
+        alt={page.photoAlt}
+        logo={settings.logo ? url(settings.logo) : undefined}
+      />
       <dl class="story__facts">
         <div>
           <dt>Therapist</dt>
@@ -46,8 +51,9 @@ const visionParagraphs = page.vision.text.split(/\n\s*\n/).map((p) => p.trim()).
     </div>
   </section>
 
-  <section class="section section--sand vision" aria-labelledby="vision-heading">
-    <Wave color="var(--color-sand)" />
+  <section class="section section--sand vision backdrop-host" aria-labelledby="vision-heading">
+    <SoftBackdrop src={page.vision.background} tone="sandstone" />
+    <Wave color="var(--color-sandstone)" variant={3} />
     <div class="container vision__grid">
       <div data-reveal>
         <p class="eyebrow">Looking ahead</p>
@@ -60,7 +66,7 @@ const visionParagraphs = page.vision.text.split(/\n\s*\n/).map((p) => p.trim()).
     </div>
   </section>
 
-  <CtaBand heading={home.cta.heading} text={home.cta.text} />
+  <CtaBand heading={home.cta.heading} text={home.cta.text} image={home.cta.image} />
 </BaseLayout>
 
 <style>
@@ -101,7 +107,7 @@ const visionParagraphs = page.vision.text.split(/\n\s*\n/).map((p) => p.trim()).
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-moss);
+    color: var(--color-sage-deep);
   }
   .story__facts dd {
     margin: 0;

@@ -9,10 +9,16 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <Wave color="var(--color-night)" variant={2} />
+  <Wave color="var(--color-twilight)" variant={2} />
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
-      <Logo class="site-footer__mark" />
+      {
+        s.logo ? (
+          <img class="site-footer__logo" src={url(s.logo)} alt="" width="144" height="144" loading="lazy" />
+        ) : (
+          <Logo class="site-footer__mark" />
+        )
+      }
       <p class="site-footer__name">{s.businessName}</p>
       <p>
         {s.therapistName}{s.credentials && `, ${s.credentials}`}
@@ -68,12 +74,12 @@ const year = new Date().getFullYear();
     position: relative;
     margin-top: 5rem;
     padding-top: 4rem;
-    background: var(--color-night);
-    color: var(--color-on-night);
+    background: var(--color-twilight);
+    color: var(--color-on-twilight);
     font-size: 1rem;
   }
   .site-footer a {
-    color: var(--color-on-night);
+    color: var(--color-on-twilight);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -81,7 +87,7 @@ const year = new Date().getFullYear();
     word-break: break-word;
   }
   .site-footer a:hover {
-    color: var(--color-blush);
+    color: var(--color-rose-light);
     text-decoration: underline;
   }
   .site-footer :global(.icon) {
@@ -90,7 +96,7 @@ const year = new Date().getFullYear();
     flex: none;
   }
   .site-footer :focus-visible {
-    outline-color: var(--color-blush);
+    outline-color: var(--color-rose-light);
   }
   .site-footer__grid {
     display: grid;
@@ -101,8 +107,16 @@ const year = new Date().getFullYear();
   .site-footer__brand :global(.site-footer__mark) {
     width: 3.5rem;
     height: 3.5rem;
-    color: var(--color-on-night);
+    color: var(--color-on-twilight);
     margin-bottom: 1rem;
+  }
+  .site-footer__logo {
+    width: 9rem;
+    height: 9rem;
+    margin-bottom: 1.25rem;
+    border-radius: 1.5rem 0.75rem 1.5rem 0.75rem;
+    rotate: -3deg;
+    box-shadow: 0 1rem 2rem -1rem rgb(0 0 0 / 0.6);
   }
   .site-footer__name {
     font-family: var(--font-display);
@@ -116,7 +130,7 @@ const year = new Date().getFullYear();
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--color-blush);
+    color: var(--color-rose-light);
     margin-bottom: 1rem;
   }
   .site-footer ul {
@@ -132,7 +146,7 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     gap: 0.5rem 2rem;
     padding-block: 1.5rem 2rem;
-    border-top: 1px solid color-mix(in srgb, var(--color-on-night) 20%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--color-on-twilight) 20%, transparent);
     font-size: 0.9rem;
     opacity: 0.85;
   }

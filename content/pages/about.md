@@ -3,15 +3,19 @@
 # The main story is written below the second line of dashes.
 
 title: "About Ciara"
+# Soft photo that stays behind the whole page as you scroll ("" for none)
+pageBackground: "/images/cactus-blossoms.webp"
 heading: "About the *therapist*"
+headerImage: "/images/cactus-blossoms.webp"   # soft background behind the page title
 
-# Optional photo. Put the image in the public/images folder and write its
-# name here, e.g. "/images/ciara.jpg". Leave as "" to show an illustration.
+# Optional photo of Ciara. Put the image in the public/images folder and
+# write its name here, e.g. "/images/ciara.jpg". Leave as "" to show the logo.
 photo: ""
 photoAlt: "Ciara Roth, licensed massage therapist"
 
 vision:
   heading: "A practice *under the trees*"
+  background: "/images/desert-flowers.webp"   # soft photo behind this section
   text: |
     In the future, I am planning on building an outdoor massage practice. During the warmer months, I plan to set it up within a private gazebo. I am someone who's drawn towards nature and the outdoors for comfort, knowledge, safety and feeling at home. We belong to this planet just as the birds and the squirrels do.
 

@@ -1,15 +1,17 @@
 ---
-// Organic, hand-cut edge between two sections. `color` is the color of the
+// Organic edge between two sections: soft waves (1, 2) or a stepped adobe
+// roofline (3). `color` is the color of the
 // section the wave leads INTO; place it at the very top of that section.
 interface Props {
   color: string;
   flip?: boolean;
-  variant?: 1 | 2;
+  variant?: 1 | 2 | 3;
 }
 const { color, flip = false, variant = 1 } = Astro.props;
 const paths = {
   1: 'M0 60C120 18 230 8 360 30s250 58 390 40S1010 0 1160 14 1360 52 1440 46V80H0Z',
   2: 'M0 34c140 30 260 40 400 22S640 2 800 10s270 50 420 46 170-24 220-30V80H0Z',
+  3: 'M0 56h180q10 0 10-10V34q0-10 10-10h130q10 0 10 10v10q0 10 10 10h170q10 0 10-10V16q0-10 10-10h160q10 0 10 10v14q0 10 10 10h180q10 0 10-10v-6q0-10 10-10h140q10 0 10 10v22q0 10 10 10h160q10 0 10-10V32q0-10 10-10h180V80H0Z',
 };
 ---
 

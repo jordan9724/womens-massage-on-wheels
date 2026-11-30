@@ -1,0 +1,155 @@
+---
+// Hand-drawn line art beside each page title. It sketches itself in once,
+// then moves gently (a sway, a glow, a drift) — nothing spins or loops in a
+// way that could read as "loading". Decorative only.
+interface Props {
+  motif?: 'wildflower' | 'saguaro' | 'sun';
+}
+const { motif = 'wildflower' } = Astro.props;
+
+// A five-petal flower as separate petal loops, so each petal draws in turn.
+const flower = (cx: number, cy: number, r: number, turn = 0) =>
+  Array.from({ length: 5 }, (_, k) => {
+    const a = turn + (k * 2 * Math.PI) / 5;
+    const p = (ang: number, len: number) =>
+      `${(cx + len * Math.cos(ang)).toFixed(1)} ${(cy + len * Math.sin(ang)).toFixed(1)}`;
+    return `M${cx} ${cy}Q${p(a - 0.5, r * 1.25)} ${p(a, r)}Q${p(a + 0.5, r * 1.25)} ${cx} ${cy}`;
+  });
+---
+
+<svg class:list={['motif', `motif--${motif}`, 'draw']} viewBox="0 0 220 240" aria-hidden="true" focusable="false">
+  {
+    motif === 'wildflower' && (
+      <g class="motif__sway">
+        <path style="--i:0" pathLength="1" d="M108 236c-4-50 2-110 10-150 4-22 10-40 16-52" />
+        <path style="--i:1" pathLength="1" d="M112 150c-18-10-36-30-44-58" />
+        <path style="--i:1" pathLength="1" d="M116 118c14-8 30-26 40-50" />
+        <path style="--i:2" pathLength="1" d="M110 196c-20-2-36-14-44-32 20-2 36 10 44 32Z" />
+        <path style="--i:2" pathLength="1" d="M112 172c18-6 36-2 48 12-18 8-34 4-48-12Z" />
+        {flower(134, 34, 16, 0.3).map((d, k) => <path class="petal" style={`--i:${3 + k * 0.4}`} pathLength="1" d={d} />)}
+        {flower(68, 92, 12, 1).map((d, k) => <path class="petal" style={`--i:${4 + k * 0.4}`} pathLength="1" d={d} />)}
+        {flower(156, 68, 10, 0.6).map((d, k) => <path class="petal" style={`--i:${5 + k * 0.4}`} pathLength="1" d={d} />)}
+        <circle class="stroke" cx="134" cy="34" r="3" pathLength="1" style="--i:6" />
+      </g>
+    )
+  }
+  {
+    motif === 'saguaro' && (
+      <>
+        <circle class="motif__glow stroke" cx="150" cy="70" r="40" pathLength="1" style="--i:0" />
+        <g>
+          <path
+            style="--i:1"
+            pathLength="1"
+            d="M98 226V74c0-12 8-20 18-20s18 8 18 20v152"
+          />
+          <path style="--i:2" pathLength="1" d="M98 150H80c-10 0-16-8-16-18v-34c0-8 5-13 11-13s11 5 11 13v28h12" />
+          <path style="--i:2" pathLength="1" d="M134 128h16v-20c0-8 5-13 11-13s11 5 11 13v26c0 12-8 20-20 20h-18" />
+          <path style="--i:3" pathLength="1" d="M108 80v140M124 80v140" opacity=".5" />
+        </g>
+        <g class="motif__bloom">
+          {flower(116, 50, 9, -1.57).map((d, k) => <path class="petal" style={`--i:${4 + k * 0.4}`} pathLength="1" d={d} />)}
+        </g>
+        <path style="--i:5" pathLength="1" d="M30 228c40-6 120-8 170 0" />
+      </>
+    )
+  }
+  {
+    motif === 'sun' && (
+      <>
+        <path style="--i:0" pathLength="1" d="M20 176h180" />
+        <path style="--i:1" pathLength="1" d="M60 176a50 50 0 0 1 100 0" />
+        <g class="motif__rays">
+          {[-75, -50, -25, 0, 25, 50, 75].map((deg, k) => (
+            <line
+              style={`--i:${2 + k * 0.3}`}
+              pathLength="1"
+              x1="110"
+              y1="112"
+              x2="110"
+              y2="92"
+              transform={`rotate(${deg} 110 176)`}
+            />
+          ))}
+        </g>
+        <path style="--i:4" pathLength="1" d="M44 200c30-4 60-4 90 0M90 216c20-3 40-3 60 0" opacity=".7" />
+        <g class="motif__birds">
+          <path style="--i:5" pathLength="1" d="M150 60q7-7 14 0 7-7 14 0" />
+          <path style="--i:5.5" pathLength="1" d="M128 44q5-5 10 0 5-5 10 0" />
+        </g>
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .motif {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+  .motif .petal {
+    stroke-width: 1.5;
+  }
+
+  /* Idle movement once drawn */
+  .motif__sway {
+    transform-origin: 108px 236px;
+    animation: sway 7s ease-in-out infinite alternate;
+  }
+  .motif__glow {
+    transform-origin: 150px 70px;
+    animation: glow 6s ease-in-out infinite alternate;
+  }
+  .motif__bloom {
+    transform-origin: 116px 50px;
+    animation: bloom 5s ease-in-out infinite alternate;
+  }
+  .motif__rays {
+    transform-origin: 110px 176px;
+    animation: rays 5s ease-in-out infinite alternate;
+  }
+  .motif__birds {
+    animation: birds 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes sway {
+    from {
+      transform: rotate(-3deg);
+    }
+    to {
+      transform: rotate(3deg);
+    }
+  }
+  @keyframes glow {
+    from {
+      transform: scale(0.94);
+      opacity: 0.6;
+    }
+    to {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+  }
+  @keyframes bloom {
+    to {
+      transform: scale(1.12) rotate(8deg);
+    }
+  }
+  @keyframes rays {
+    from {
+      transform: scale(0.94);
+    }
+    to {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes birds {
+    to {
+      transform: translate(-22px, 8px);
+    }
+  }
+</style>

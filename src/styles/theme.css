@@ -1,7 +1,8 @@
 /* ─────────────────────────────────────────────────────────────────────────
    THEME — colors and fonts for the whole site.
+   Desert palette: sandstone · sienna · dusty rose · sage · dirt · twilight blue
 
-   To change a color, replace the code after the colon (e.g. #A9532F) with a
+   To change a color, replace the code after the colon (e.g. #a0522d) with a
    new one. https://htmlcolorcodes.com/color-picker/ is handy for finding codes.
    Text colors are tested for readability; if you change them, check the new
    pair at https://webaim.org/resources/contrastchecker/ (aim for 4.5 or more).
@@ -9,23 +10,24 @@
 
 :root {
   /* Backgrounds */
-  --color-paper: #f6efe3;       /* main page background — warm unbleached paper */
-  --color-paper-light: #fbf7f0; /* cards */
-  --color-sand: #ecdfca;        /* alternate sections */
-  --color-night: #2b211a;       /* dark sections: call-to-action band & footer */
+  --color-paper: #f6ece1;          /* main page background — pale sandstone */
+  --color-paper-light: #fbf6f0;    /* cards */
+  --color-sandstone: #ead6c0;      /* alternate sections */
+  --color-sandstone-deep: #d4ae86; /* desert sun & golden details (decoration) */
+  --color-twilight: #3a4566;       /* dark sections: booking band & footer */
 
   /* Text */
-  --color-bark: #3a2a1f;        /* main text */
-  --color-bark-soft: #5e4a3b;   /* secondary text */
-  --color-on-night: #f3e9da;    /* text on dark sections */
+  --color-bark: #3b2a22;           /* main text */
+  --color-dirt: #6f5443;           /* secondary text */
+  --color-on-twilight: #f6ece1;    /* text on twilight sections */
 
   /* Accents */
-  --color-clay: #a9532f;        /* terracotta — links, highlighted words */
-  --color-clay-deep: #7f3a1f;   /* buttons */
-  --color-moss: #4a5a3a;        /* deep green */
-  --color-sage: #9aaa86;        /* soft green (decoration) */
-  --color-ochre: #c8934a;       /* golden earth (decoration) */
-  --color-blush: #e2a98c;       /* highlighted words on dark sections */
+  --color-sienna: #a0522d;         /* links, highlighted words */
+  --color-sienna-deep: #84401f;    /* buttons */
+  --color-rose: #d4a5a5;           /* dusty rose (decoration) */
+  --color-rose-light: #ebc3be;     /* highlighted words on twilight sections */
+  --color-sage: #a3b18a;           /* soft green (decoration) */
+  --color-sage-deep: #4f5c3f;      /* small labels, hover color */
 
   /* Fonts */
   --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;

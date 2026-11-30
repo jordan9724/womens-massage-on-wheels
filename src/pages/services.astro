@@ -4,6 +4,7 @@ import PageIntro from '../components/PageIntro.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
+import SoftBackdrop from '../components/SoftBackdrop.astro';
 import { getPage, getServices, getSettings, newTab, url } from '../lib/content';
 
 const settings = await getSettings();
@@ -18,11 +19,12 @@ const groups = page.categories.map((cat) => ({
 // Services whose category doesn't match any group still appear, at the end.
 const knownIds = new Set(page.categories.map((c) => c.id));
 const others = services.filter((s) => !knownIds.has(s.data.category));
-if (others.length) groups.push({ id: 'more', title: 'More services', text: '', services: others });
+if (others.length)
+  groups.push({ id: 'more', title: 'More services', text: '', background: '', services: others });
 ---
 
-<BaseLayout title={page.title}>
-  <PageIntro eyebrow="Services" heading={page.heading} intro={page.intro}>
+<BaseLayout title={page.title} background={page.pageBackground}>
+  <PageIntro eyebrow="Services" heading={page.heading} intro={page.intro} image={page.headerImage} motif="wildflower">
     <div class="button-row">
       <a class="button" href={settings.bookingUrl} {...newTab}>
         <Icon name="calendar" /> Book online<span class="sr-only"> (opens in a new tab)</span>
@@ -35,31 +37,40 @@ if (others.length) groups.push({ id: 'more', title: 'More services', text: '', s
     groups
       .filter((g) => g.services.length > 0)
       .map((group, gi) => (
-        <section class="group container" aria-labelledby={`group-${group.id}`}>
-          <header class="group__head" data-reveal>
-            <span class="group__num" aria-hidden="true">
-              {String(gi + 1).padStart(2, '0')}
-            </span>
-            <div>
-              <h2 id={`group-${group.id}`}>{group.title}</h2>
-              {group.text && <p>{group.text}</p>}
+        <section
+          class:list={['group', { 'group--photo backdrop-host': group.background }]}
+          aria-labelledby={`group-${group.id}`}
+        >
+          <SoftBackdrop src={group.background} />
+          <div class="container">
+            <header class="group__head" data-reveal>
+              <span class="group__num" aria-hidden="true">
+                {String(gi + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h2 id={`group-${group.id}`}>{group.title}</h2>
+                {group.text && <p>{group.text}</p>}
+              </div>
+            </header>
+            <div class="card-grid">
+              {group.services.map((service, i) => (
+                <ServiceCard service={service} bookingUrl={settings.bookingUrl} index={i} />
+              ))}
             </div>
-          </header>
-          <div class="card-grid">
-            {group.services.map((service, i) => (
-              <ServiceCard service={service} bookingUrl={settings.bookingUrl} index={i} />
-            ))}
           </div>
         </section>
       ))
   }
 
-  <CtaBand heading={home.cta.heading} text={home.cta.text} />
+  <CtaBand heading={home.cta.heading} text={home.cta.text} image={home.cta.image} />
 </BaseLayout>
 
 <style>
   .group {
     padding-block: clamp(2.5rem, 2rem + 3vw, 5rem);
+  }
+  .group--photo {
+    padding-block: clamp(4rem, 3rem + 4vw, 7rem);
   }
   .group__head {
     display: flex;
@@ -75,13 +86,13 @@ if (others.length) groups.push({ id: 'more', title: 'More services', text: '', s
     font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem);
     font-weight: 300;
     line-height: 1;
-    color: var(--color-clay);
+    color: var(--color-sienna);
   }
   .group__head h2 {
     margin-bottom: 0.3rem;
   }
   .group__head p {
-    color: var(--color-bark-soft);
+    color: var(--color-dirt);
     margin: 0;
     max-width: 52ch;
   }

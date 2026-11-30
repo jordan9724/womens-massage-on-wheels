@@ -79,7 +79,7 @@ p {
 
 /* Words wrapped in *stars* in the content files */
 .accent {
-  color: var(--color-clay);
+  color: var(--color-sienna);
   font-style: italic;
   font-variation-settings: 'SOFT' 100, 'WONK' 1;
 }
@@ -93,7 +93,7 @@ p {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-moss);
+  color: var(--color-sage-deep);
 }
 .eyebrow::before {
   content: '';
@@ -104,7 +104,7 @@ p {
 
 .lede {
   font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
-  color: var(--color-bark-soft);
+  color: var(--color-dirt);
   max-width: 38ch;
 }
 
@@ -119,11 +119,11 @@ p {
   font-size: 4.2em;
   line-height: 0.8;
   margin: 0.08em 0.12em 0 0;
-  color: var(--color-clay);
+  color: var(--color-sienna);
 }
 
 a {
-  color: var(--color-clay);
+  color: var(--color-sienna);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
@@ -132,13 +132,13 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-clay);
+  outline: 3px solid var(--color-sienna);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 ::selection {
-  background: var(--color-blush);
+  background: var(--color-rose);
   color: var(--color-bark);
 }
 
@@ -155,7 +155,23 @@ a:hover {
 }
 
 .section--sand {
-  background: var(--color-sand);
+  background: var(--color-sandstone);
+  /* regular sienna is under 4.5:1 on sandstone, so use the deeper shade */
+  --color-sienna: var(--color-sienna-deep);
+}
+
+/* Sections with a soft photo behind them (see SoftBackdrop.astro). The
+   secondary text colors shift a shade darker so they keep at least 4.5:1
+   contrast even over the darkest parts of a washed photo. */
+.backdrop-host {
+  position: relative;
+  isolation: isolate;
+}
+.backdrop-host,
+.has-page-backdrop {
+  --color-dirt: #57402f;
+  --color-sage-deep: #46523a;
+  --color-sienna: #763819;
 }
 
 .section-head {
@@ -178,7 +194,7 @@ a:hover {
 /* ── Buttons ──────────────────────────────────────────────────────────── */
 
 .button {
-  --bg: var(--color-clay-deep);
+  --bg: var(--color-sienna-deep);
   --fg: var(--color-paper-light);
   display: inline-flex;
   align-items: center;
@@ -205,7 +221,7 @@ a:hover {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--color-moss);
+  background: var(--color-sage-deep);
   border-radius: inherit;
   transform: scale(0);
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -214,7 +230,7 @@ a:hover {
   transform: scale(1.05);
 }
 .button:hover {
-  border-color: var(--color-moss);
+  border-color: var(--color-sage-deep);
   text-decoration: none;
 }
 .button svg {
@@ -240,14 +256,14 @@ a:hover {
 }
 
 .button--light {
-  --bg: var(--color-on-night);
-  --fg: var(--color-night);
+  --bg: var(--color-on-twilight);
+  --fg: var(--color-twilight);
 }
 .button--light::before {
-  background: var(--color-blush);
+  background: var(--color-rose);
 }
 .button--light:hover {
-  border-color: var(--color-blush);
+  border-color: var(--color-rose);
 }
 
 .button-row {
@@ -296,6 +312,7 @@ a:hover {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     transition-delay: 0s !important;

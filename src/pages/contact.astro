@@ -32,8 +32,8 @@ const ways = ([
 ] satisfies Way[]).filter((way) => way.href); // links left empty in settings.yaml are skipped
 ---
 
-<BaseLayout title={page.title}>
-  <PageIntro eyebrow="Contact" heading={page.heading} intro={page.intro} />
+<BaseLayout title={page.title} background={page.pageBackground}>
+  <PageIntro eyebrow="Contact" heading={page.heading} intro={page.intro} image={page.headerImage} motif="sun" />
 
   <section class="container" aria-label="Ways to reach me">
     <ul class="ways">
@@ -145,13 +145,13 @@ const ways = ([
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--color-moss);
+    background: var(--color-sage-deep);
     clip-path: ellipse(80% 0% at 50% 100%);
     transition: clip-path 0.7s cubic-bezier(0.3, 0.8, 0.3, 1);
   }
   .way:hover {
     color: var(--color-paper-light);
-    border-color: var(--color-moss);
+    border-color: var(--color-sage-deep);
     border-radius: 1rem 2rem 1rem 2rem;
   }
   .way:hover::before {
@@ -164,8 +164,8 @@ const ways = ([
     height: 3.25rem;
     margin-bottom: 1rem;
     border-radius: 50%;
-    background: var(--color-sand);
-    color: var(--color-clay-deep);
+    background: var(--color-sandstone);
+    color: var(--color-sienna-deep);
   }
   .way__icon :global(.icon) {
     width: 1.6rem;
@@ -207,7 +207,7 @@ const ways = ([
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-moss);
+    color: var(--color-sage-deep);
   }
   .details dt :global(.icon) {
     width: 1.1rem;
@@ -226,7 +226,7 @@ const ways = ([
     max-width: 48rem;
     padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
     border-radius: 2.5rem 1.25rem 2.5rem 1.25rem;
-    background: var(--color-sand);
+    background: var(--color-sandstone);
   }
   .form {
     display: grid;
@@ -246,13 +246,13 @@ const ways = ([
   }
   .optional {
     font-weight: 400;
-    color: var(--color-bark-soft);
+    color: var(--color-dirt);
   }
   .field input,
   .field textarea {
     width: 100%;
     padding: 0.8rem 1rem;
-    border: 1.5px solid var(--color-bark-soft);
+    border: 1.5px solid var(--color-dirt);
     border-radius: 0.9rem;
     background: var(--color-paper-light);
     color: var(--color-bark);
@@ -261,7 +261,7 @@ const ways = ([
   }
   .field input:focus-visible,
   .field textarea:focus-visible {
-    border-color: var(--color-clay);
+    border-color: var(--color-sienna);
   }
   .form .button {
     justify-self: start;
