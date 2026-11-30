@@ -22,6 +22,10 @@ Usually Ciara, the business owner. She doesn't code and was set up using
 
 ## Rules
 
+- **Look up the Astro docs before writing or changing Astro code.** Astro
+  changes quickly and what you remember may be out of date. Use the
+  `astro-docs` MCP server to check the current docs first, and follow them
+  over memory when they disagree.
 - **Run `npm run build` before every commit.** If it fails here, the live
   site won't update either.
 - **Prices exist in two places, and Square is the one customers pay.** The
