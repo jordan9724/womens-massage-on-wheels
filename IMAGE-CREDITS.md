@@ -15,7 +15,4 @@ maintaining the site knows where each came from.
 | `cactus-blossoms.webp` | Desert cactus blossoms | [rawpixel / U.S. National Archives](https://www.rawpixel.com/image/8802876/photo-image-rose-flower-plant) | CC0 |
 | `rose-wildflowers.webp` | Wildflowers in golden grass | [rawpixel / U.S. National Archives](https://www.rawpixel.com/image/8800081/photo-image-flower-vintage-dried) | CC0 |
 
-The photos on the old Wix site came from Wix's own photo library. Wix only
-allows those on Wix-hosted sites, so they weren't carried over.
-
 When you add a new photo, add a row here noting where it came from.

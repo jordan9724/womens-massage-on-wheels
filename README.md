@@ -5,6 +5,10 @@ deployed to GitHub Pages.
 
 > **Just updating prices, text or photos?** See **[EDITING.md](EDITING.md)**.
 > No coding or installs needed.
+>
+> **New to all this and want to work on your own computer?** Start with
+> **[GETTING-STARTED.md](GETTING-STARTED.md)**: installing everything, previewing,
+> publishing, and using Claude Code.
 
 ## Requirements
 

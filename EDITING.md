@@ -187,7 +187,7 @@ To swap one:
 
 > **Only use photos you're allowed to use:** your own, or ones marked free for
 > commercial use (for example on unsplash.com, pexels.com, or public-domain
-> CC0 photos). Photos from Wix's library aren't allowed outside Wix.
+> CC0 photos).
 
 To hide a photo, set its line to `""`.
 
@@ -220,4 +220,5 @@ check it's still easy to read at https://webaim.org/resources/contrastchecker/.
 ## Need a hand?
 
 For anything beyond these (new pages, layout changes, something broken),
-reach out to the site's developer.
+see **[GETTING-STARTED.md](GETTING-STARTED.md)** to set up your computer and
+have Claude Code help, or reach out to the site's developer.
