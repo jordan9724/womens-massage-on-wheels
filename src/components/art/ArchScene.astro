@@ -80,12 +80,6 @@ const { src, alt = '', logo, logoAlt = '', class: className } = Astro.props;
     margin-top: 12%;
     /* feather the top and bottom edges into the blurred backdrop */
     mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
-    animation: logo-float 9s ease-in-out infinite alternate;
-  }
-  @keyframes logo-float {
-    to {
-      transform: translateY(-8px);
-    }
   }
   .arch__sun {
     animation: rise 10s ease-in-out infinite alternate;
