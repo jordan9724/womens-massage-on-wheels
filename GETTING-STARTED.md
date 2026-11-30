@@ -9,8 +9,8 @@ in order; each one only has to be done **once**.
 > This guide is for when you want to work on your own computer, preview changes
 > before they go live, or have Claude help you with bigger changes.
 
-Throughout this guide, **`YOUR-ORG`** stands for the name of the GitHub
-organization the website lives in. Replace it with the real name.
+The website lives in the **womensmassageonwheels** organization on GitHub:
+https://github.com/womensmassageonwheels/womensmassageonwheels.github.io
 
 ---
 
@@ -59,10 +59,9 @@ that tells GitHub: "every time something changes, build the website and put it
 online." You don't have to do anything to make that happen. You can watch it
 work on the project's **Actions** tab on GitHub.
 
-To find the website's address: on the project's GitHub page, click
-**Settings → Pages**. It's shown at the top (something like
-`https://YOUR-ORG.github.io/womens-massage-on-wheels/`, or your own domain if
-one is set up).
+The website's address is https://womensmassageonwheels.github.io/ (or your
+own domain, if one is set up later). You can always check it on the project's
+GitHub page under **Settings → Pages**; it's shown at the top.
 
 ---
 
@@ -200,10 +199,10 @@ Copying a project from GitHub to your computer is called **cloning**.
    press Enter).
 3. Choose **Clone from GitHub**. Your browser opens and asks you to sign in to
    GitHub and allow VS Code. Click **Authorize**.
-4. Back in VS Code, pick **YOUR-ORG/womens-massage-on-wheels** from the list.
-   (Or paste `https://github.com/YOUR-ORG/womens-massage-on-wheels.git`.)
+4. Back in VS Code, pick **womensmassageonwheels/womensmassageonwheels.github.io** from the list.
+   (Or paste `https://github.com/womensmassageonwheels/womensmassageonwheels.github.io.git`.)
 5. Pick where to put it. A folder like `Documents` is good. VS Code makes a
-   `womens-massage-on-wheels` folder inside it.
+   `womensmassageonwheels.github.io` folder inside it.
 6. When it asks **Would you like to open the cloned repository?**, click **Open**.
 7. If it asks **Do you trust the authors of the files in this folder?**, click
    **Yes, I trust the authors**.
